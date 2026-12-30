@@ -1,0 +1,26 @@
+---
+// What the calculator answers: time, price range, what it is based on, and the next step.
+interface Props {
+  time: string;
+  price: string;
+  rows: [string, string][];
+}
+const { time, price, rows } = Astro.props;
+---
+
+<section class="ul-estimate" aria-live="polite">
+  <h3>Ihre Schätzung</h3>
+  <p class="ul-estimate-figure">{time}</p>
+  <p class="ul-estimate-figure">{price}</p>
+  <dl>
+    {
+      rows.map(([k, v]) => (
+        <>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </>
+      ))
+    }
+  </dl>
+  <slot />
+</section>

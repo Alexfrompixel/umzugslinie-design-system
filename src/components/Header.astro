@@ -1,0 +1,22 @@
+---
+// A plain bar: the logo, a few links, one action.
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+interface Props {
+  links: { label: string; href: string }[];
+  action: { label: string; href: string };
+  current?: string;
+}
+const { links, action, current } = Astro.props;
+---
+
+<header class="ul-header ul-wrap">
+  <a class="ul-header-logo" href="/"><Logo width={77} alt="Umzugslinie, zur Startseite" /></a>
+  <nav aria-label="Hauptnavigation">
+    <ul class="ul-nav">
+      {links.map((l) => <li><a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <Button href={action.href} size="sm">{action.label}</Button>
+</header>

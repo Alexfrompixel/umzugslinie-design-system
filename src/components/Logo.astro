@@ -1,0 +1,16 @@
+---
+// The logo is always one of the files in /brand. Never redraw it in CSS or text.
+interface Props {
+  variant?: 'sign' | 'black' | 'white';
+  symbol?: boolean;
+  width?: number;
+  alt?: string;
+  class?: string;
+}
+const { variant = 'sign', symbol = false, width, alt = 'Umzugslinie', class: cls } = Astro.props;
+const file = `${symbol ? 'symbol' : 'logo'}${variant === 'sign' ? '' : `-${variant}`}.svg`;
+const ratio = symbol ? 1 : 644 / 469;
+const w = width ?? (symbol ? 64 : 160);
+---
+
+<img src={`/brand/${file}`} alt={alt} width={w} height={Math.round(w / ratio)} class={cls} />

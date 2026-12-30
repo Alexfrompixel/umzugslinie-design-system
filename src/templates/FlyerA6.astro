@@ -1,0 +1,53 @@
+---
+// Flyer A6, front and back. Print: open /templates/flyer-a6/ and print to PDF (page size is set there).
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import { brand, prices, services } from '../data/brand';
+import photo from '../photos/life-van-loaded.jpg';
+
+// Built at build time, from the one address in brand.ts.
+const qr = await QRCode.toString(brand.whatsappUrl, {
+  type: 'svg',
+  margin: 0,
+  errorCorrectionLevel: 'M',
+  color: { dark: '#111111', light: '#00000000' },
+});
+---
+
+<div class="t-art t-flyer t-flyer--front">
+  <img src="/brand/logo-black.svg" alt="Umzugslinie" width="644" height="469" />
+  <p class="t-caps t-flyer-title">Umzüge in Berlin und Brandenburg</p>
+  <div class="t-flyer-prices">
+    <p>
+      <span class="t-caps t-flyer-figure">{prices.first.amount}</span>
+      <span class="t-flyer-unit">{prices.first.unit}</span>
+    </p>
+    <span class="ul-line" aria-hidden="true"></span>
+    <p>
+      <span class="t-caps t-flyer-figure">{prices.then.amount}</span>
+      <span class="t-flyer-unit">{prices.then.unit}</span>
+    </p>
+  </div>
+</div>
+
+<div class="t-art t-flyer t-flyer--back">
+  <Image src={photo} alt="Beladener Transporter vor einem Berliner Altbau" width={1320} quality={82} />
+  <ul class="t-flyer-list">
+    {
+      services.map((s) => (
+        <li>
+          <p class="t-caps">{s.title}</p>
+          <span>{s.text}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="t-flyer-contact">
+    <Fragment set:html={qr} />
+    <p>
+      <span class="t-caps">Fotos schicken. Preis erfahren.</span>
+      <span>WhatsApp: Code scannen</span>
+      <span>{brand.domain}</span>
+    </p>
+  </div>
+</div>

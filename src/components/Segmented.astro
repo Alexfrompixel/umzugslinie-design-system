@@ -1,0 +1,22 @@
+---
+// One choice out of a few, as a row of keys. A radio group underneath, so it works without script.
+interface Props {
+  legend: string;
+  name: string;
+  options: string[];
+  value?: string;
+}
+const { legend, name, options, value } = Astro.props;
+---
+
+<fieldset class="ul-seg">
+  <legend class="ul-label">{legend}</legend>
+  {
+    options.map((o) => (
+      <label>
+        <input type="radio" name={name} value={o} checked={o === value} />
+        <span>{o}</span>
+      </label>
+    ))
+  }
+</fieldset>

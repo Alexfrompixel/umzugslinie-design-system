@@ -1,0 +1,22 @@
+{
+  "name": "umzugslinie-design-system",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Umzugslinie brand and web design system: tokens, Work Sans, logo, CSS kit, Astro components, print templates and the style guide page.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "mkdir -p ../website/src/ds ../website/public && rsync -a --delete --exclude '*.test.ts' src/styles src/components src/photos src/data ../website/src/ds/ && rsync -a --delete public/brand public/fonts ../website/public/",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "astro": "^7.4.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5"
+  }
+}

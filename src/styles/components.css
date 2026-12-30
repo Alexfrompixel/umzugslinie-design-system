@@ -1,0 +1,1072 @@
+/* Components. Every class starts with ul-.
+   Three objects carry the brand: the sign (yellow field, black capitals),
+   the line (the arrow from the logo) and the box (kraft field). */
+
+/* ---------- The line ---------- */
+
+/* Short arrow, the size of a capital letter. Proportions are the logo's: shaft 44% of the head, head 40% of the length. */
+.ul-arrow {
+  display: inline-block;
+  flex: none;
+  width: 1.32em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(0 28%, 60% 28%, 60% 0, 100% 50%, 60% 100%, 60% 72%, 0 72%);
+}
+
+/* Long arrow that takes all the room it is given, as in the logo. */
+.ul-line {
+  --ul-head: 0.9em;
+  display: flex;
+  flex: 1 1 3rem;
+  align-items: center;
+  min-width: 2.5rem;
+}
+
+.ul-line::before {
+  content: '';
+  flex: 1;
+  height: calc(var(--ul-head) * 0.44);
+  margin-right: -1px;
+  background: currentColor;
+}
+
+.ul-line::after {
+  content: '';
+  flex: none;
+  width: calc(var(--ul-head) * 0.53);
+  height: var(--ul-head);
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* From A to B in one row: a name, the line, a name. */
+.ul-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.35em;
+  font-size: var(--ul-text-xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--ul-tracking-title);
+  text-transform: uppercase;
+}
+
+.ul-route--display {
+  font-size: var(--ul-text-2xl);
+  letter-spacing: var(--ul-tracking-display);
+}
+
+/* Stacked like the logo: name, the line across, name. */
+.ul-route--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.12em;
+}
+
+.ul-route--stacked .ul-line {
+  flex: none;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.ul-btn {
+  --ul-btn-bg: var(--ul-yellow);
+  --ul-btn-fg: var(--ul-ink);
+  --ul-btn-bg-hover: var(--ul-ink);
+  --ul-btn-fg-hover: var(--ul-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: var(--ul-control);
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--ul-radius);
+  background: var(--ul-btn-bg);
+  color: var(--ul-btn-fg);
+  font-family: var(--ul-font);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--ul-fast) var(--ul-ease),
+    color var(--ul-fast) var(--ul-ease),
+    transform var(--ul-fast) var(--ul-ease);
+}
+
+.ul-btn:hover {
+  background: var(--ul-btn-bg-hover);
+  color: var(--ul-btn-fg-hover);
+}
+
+.ul-btn:active {
+  transform: translateY(2px);
+}
+
+.ul-btn .ul-arrow {
+  font-size: 0.8em;
+  transition: transform var(--ul-fast) var(--ul-ease);
+}
+
+.ul-btn:hover .ul-arrow {
+  transform: translateX(0.35em);
+}
+
+.ul-btn--dark {
+  --ul-btn-bg: var(--ul-ink);
+  --ul-btn-fg: var(--ul-white);
+  --ul-btn-bg-hover: var(--ul-yellow);
+  --ul-btn-fg-hover: var(--ul-ink);
+}
+
+/* On a yellow field the yellow button would vanish: the dark one is the main action there. */
+.ul-on-yellow .ul-btn--dark,
+.ul-on-kraft .ul-btn--dark {
+  --ul-btn-bg-hover: var(--ul-white);
+}
+
+.ul-on-ink .ul-btn {
+  --ul-btn-bg-hover: var(--ul-white);
+  --ul-btn-fg-hover: var(--ul-ink);
+}
+
+.ul-btn--outline {
+  --ul-btn-bg: transparent;
+  --ul-btn-fg: var(--ul-fg);
+  --ul-btn-bg-hover: var(--ul-fg);
+  --ul-btn-fg-hover: var(--ul-bg);
+  border: 3px solid var(--ul-fg);
+}
+
+.ul-btn--whatsapp {
+  --ul-btn-bg: var(--ul-whatsapp);
+  --ul-btn-fg: var(--ul-ink);
+  --ul-btn-bg-hover: var(--ul-ink);
+  --ul-btn-fg-hover: var(--ul-whatsapp);
+}
+
+.ul-btn--whatsapp svg {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: currentColor;
+}
+
+.ul-btn--sm {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.ul-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.ul-btn[disabled],
+.ul-btn[aria-disabled='true'] {
+  background: var(--ul-plaster);
+  color: #8a877f;
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ul-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ul-space-3);
+}
+
+/* Text link. Hover marks it like a highlighter. */
+.ul-link,
+.ul-prose a {
+  margin: -0.1em -0.2em;
+  padding: 0.1em 0.2em;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.18em;
+  transition: background-color var(--ul-fast) var(--ul-ease);
+}
+
+.ul-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.ul-link .ul-arrow {
+  font-size: 0.75em;
+  transition: transform var(--ul-fast) var(--ul-ease);
+}
+
+.ul-link:hover,
+.ul-prose a:hover {
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+  text-decoration: none;
+}
+
+.ul-on-yellow .ul-link:hover {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+.ul-link:hover .ul-arrow {
+  transform: translateX(0.3em);
+}
+
+/* ---------- Forms ---------- */
+
+.ul-form {
+  display: grid;
+  gap: var(--ul-space-5);
+}
+
+.ul-field {
+  display: grid;
+  align-content: start;
+  gap: var(--ul-space-2);
+  min-width: 0;
+}
+
+.ul-label {
+  font-size: var(--ul-text-base);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ul-hint {
+  color: var(--ul-muted);
+  font-size: var(--ul-text-sm);
+  line-height: 1.4;
+}
+
+.ul-input,
+.ul-select,
+.ul-textarea {
+  width: 100%;
+  min-height: var(--ul-control);
+  padding: 0.75rem 1rem;
+  border: var(--ul-border) solid var(--ul-ink);
+  border-radius: var(--ul-radius);
+  background: var(--ul-white);
+  color: var(--ul-ink);
+  font-family: var(--ul-font);
+  font-size: var(--ul-text-base); /* 18px: iOS does not zoom in on focus */
+  font-weight: 500;
+  line-height: 1.3;
+  appearance: none;
+}
+
+.ul-input::placeholder,
+.ul-textarea::placeholder {
+  color: #6f6c65;
+  opacity: 1;
+}
+
+.ul-input:focus-visible,
+.ul-select:focus-visible,
+.ul-textarea:focus-visible {
+  outline: 3px solid var(--ul-ink);
+  outline-offset: 2px;
+}
+
+.ul-select {
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 0h16L8 10z' fill='%23111111'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 0.9rem;
+}
+
+.ul-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* A field with its unit: 65 m², 3. Etage, 12 km. */
+.ul-affix {
+  display: flex;
+}
+
+.ul-affix .ul-input {
+  min-width: 0;
+  border-right: 0;
+}
+
+.ul-affix-unit {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--ul-control);
+  padding: 0 1rem;
+  background: var(--ul-ink);
+  color: var(--ul-white);
+  font-weight: 700;
+}
+
+.ul-field--error .ul-input,
+.ul-field--error .ul-select,
+.ul-field--error .ul-textarea {
+  border-width: 3px;
+  border-color: var(--ul-red);
+}
+
+.ul-error {
+  color: var(--ul-red);
+  font-size: var(--ul-text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ul-on-yellow .ul-error,
+.ul-on-kraft .ul-error {
+  color: var(--ul-ink);
+}
+
+/* Checkbox and radio */
+.ul-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.ul-choice input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: var(--ul-border) solid var(--ul-ink);
+  border-radius: 0;
+  background: var(--ul-white);
+  appearance: none;
+  cursor: pointer;
+}
+
+.ul-choice input[type='radio'] {
+  border-radius: 50%;
+}
+
+.ul-choice input::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  background: var(--ul-ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    transform var(--ul-fast) var(--ul-ease),
+    opacity var(--ul-fast) var(--ul-ease);
+}
+
+.ul-choice input[type='checkbox']::before {
+  clip-path: polygon(13% 45%, 0 62%, 42% 100%, 100% 18%, 82% 4%, 39% 66%);
+}
+
+.ul-choice input[type='radio']::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.ul-choice input:checked {
+  background: var(--ul-yellow);
+}
+
+.ul-choice input:checked::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* One choice out of a few, as a row of keys: rooms, floor, lift yes or no. */
+.ul-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ul-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ul-seg legend {
+  margin-bottom: var(--ul-space-2);
+  padding: 0;
+}
+
+.ul-seg label {
+  position: relative;
+  flex: 1 1 3.5rem;
+}
+
+.ul-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ul-seg span {
+  display: grid;
+  place-items: center;
+  min-height: var(--ul-control);
+  padding: 0 0.75rem;
+  background: var(--ul-surface);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color var(--ul-fast) var(--ul-ease),
+    color var(--ul-fast) var(--ul-ease);
+}
+
+.ul-seg label:hover span {
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.ul-on-yellow .ul-seg label:hover span {
+  background: var(--ul-plaster);
+}
+
+.ul-seg input:checked + span {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+.ul-seg input:focus-visible + span {
+  outline: 3px solid var(--ul-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Sign pieces ---------- */
+
+/* A small sign stuck on at an angle: a price, a promise, a district. One per view. */
+.ul-sticker {
+  display: inline-block;
+  padding: 0.32em 0.6em 0.3em;
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  rotate: -3deg;
+}
+
+.ul-on-yellow .ul-sticker,
+.ul-price .ul-sticker {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+/* Packing tape: the name and the line, repeated. A divider between two fields. */
+.ul-tape {
+  overflow: hidden;
+  padding-block: 0.62em;
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+  font-size: var(--ul-text-lg);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--ul-tracking-title);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ul-tape--ink {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+.ul-tape-track {
+  display: flex;
+  width: max-content;
+  animation: ul-tape 48s linear infinite;
+}
+
+.ul-tape-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+}
+
+.ul-tape-item .ul-line {
+  flex: none;
+  width: 3.2em;
+}
+
+@keyframes ul-tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* A note on cardboard: a tip, a warning, a thing to remember. */
+.ul-note {
+  display: grid;
+  gap: var(--ul-space-2);
+  padding: var(--ul-space-5);
+  background: var(--ul-kraft);
+  color: var(--ul-ink);
+}
+
+.ul-note > :first-child {
+  font-weight: 800;
+}
+
+/* ---------- Lists that lead somewhere ---------- */
+
+/* Signpost: each row is a sign with a destination. Services, districts, articles. */
+.ul-signpost {
+  display: grid;
+  gap: var(--ul-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-signpost a {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto;
+  align-items: center;
+  gap: var(--ul-space-2) var(--ul-space-6);
+  padding: var(--ul-space-5) clamp(1rem, 2.5vw, 2rem);
+  background: var(--ul-surface);
+  color: var(--ul-fg);
+  text-decoration: none;
+  transition:
+    background-color var(--ul-fast) var(--ul-ease),
+    color var(--ul-fast) var(--ul-ease);
+}
+
+.ul-signpost a:hover {
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.ul-on-yellow .ul-signpost a:hover {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+.ul-signpost .ul-arrow {
+  font-size: 1.6rem;
+  transition: transform var(--ul-fast) var(--ul-ease);
+}
+
+.ul-signpost a:hover .ul-arrow {
+  transform: translateX(0.4rem);
+}
+
+@media (max-width: 47.99rem) {
+  .ul-signpost a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ul-signpost a > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Plain list of places or pages, set in columns. */
+.ul-places {
+  columns: 3 13rem;
+  column-gap: var(--ul-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-places a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ul-space-4);
+  padding: 0.55rem 0.5rem;
+  margin-inline: -0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  break-inside: avoid;
+  transition: background-color var(--ul-fast) var(--ul-ease);
+}
+
+.ul-places a:hover {
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.ul-places .ul-arrow {
+  font-size: 0.7em;
+}
+
+/* ---------- Price ---------- */
+
+/* The price sign: the first two hours, the line, every hour after. */
+.ul-price {
+  display: grid;
+  gap: var(--ul-space-6);
+  padding: clamp(1.5rem, 4.5vw, 4rem);
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.ul-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ul-space-5) clamp(1rem, 3vw, 2.5rem);
+}
+
+.ul-price-figure {
+  display: block;
+  font-size: var(--ul-text-2xl);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: var(--ul-tracking-display);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.ul-price-unit {
+  display: block;
+  margin-top: var(--ul-space-3);
+  font-size: var(--ul-text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ul-price-row .ul-line {
+  --ul-head: clamp(2rem, 6vw, 5rem);
+  flex: 1 1 4rem;
+  align-self: flex-start;
+  height: calc(var(--ul-text-2xl) * 0.85);
+}
+
+/* ---------- Steps ---------- */
+
+/* The move as a line with stops. An ordered list: order is shown by position, not by numbers. */
+.ul-steps {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-steps > li {
+  position: relative;
+  padding: calc(1.5rem + var(--ul-space-5)) var(--ul-space-6) 0 0;
+}
+
+.ul-steps > li::before {
+  content: '';
+  position: absolute;
+  top: calc((1.5rem - var(--ul-line)) / 2);
+  right: 0;
+  left: 0;
+  height: var(--ul-line);
+  background: currentColor;
+}
+
+.ul-steps > li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+}
+
+.ul-steps > li:last-child::before {
+  right: 0.9rem;
+}
+
+.ul-steps::after {
+  content: '';
+  position: absolute;
+  top: -0.25rem;
+  right: 0;
+  width: 1.06rem;
+  height: 2rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ul-steps h3 + p {
+  margin-top: var(--ul-space-2);
+}
+
+@media (max-width: 47.99rem) {
+  .ul-steps {
+    grid-auto-flow: row;
+    padding-bottom: 1.25rem;
+  }
+
+  .ul-steps > li {
+    padding: 0 0 var(--ul-space-6) 2.75rem;
+  }
+
+  .ul-steps > li::before {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: calc((1.5rem - var(--ul-line)) / 2);
+    width: var(--ul-line);
+    height: auto;
+  }
+
+  .ul-steps > li:last-child::before {
+    right: auto;
+  }
+
+  .ul-steps::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: -0.25rem;
+    width: 2rem;
+    height: 1.06rem;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+}
+
+/* ---------- Questions ---------- */
+
+.ul-faq {
+  display: grid;
+  gap: var(--ul-space-1);
+}
+
+.ul-faq details {
+  background: var(--ul-surface);
+}
+
+.ul-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ul-space-5);
+  padding: var(--ul-space-5) clamp(1rem, 2.5vw, 2rem);
+  font-size: var(--ul-text-lg);
+  font-weight: 800;
+  line-height: var(--ul-leading-snug);
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--ul-fast) var(--ul-ease);
+}
+
+.ul-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ul-faq summary::after {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  clip-path: polygon(38% 0, 62% 0, 62% 38%, 100% 38%, 100% 62%, 62% 62%, 62% 100%, 38% 100%, 38% 62%, 0 62%, 0 38%, 38% 38%);
+}
+
+.ul-faq summary:hover,
+.ul-faq details[open] summary {
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.ul-faq details[open] summary::after {
+  clip-path: polygon(0 38%, 100% 38%, 100% 62%, 0 62%);
+}
+
+.ul-faq-body {
+  max-width: calc(var(--ul-measure) + 4rem);
+  padding: var(--ul-space-5) clamp(1rem, 2.5vw, 2rem) var(--ul-space-6);
+}
+
+.ul-faq-body > * + * {
+  margin-top: var(--ul-space-4);
+}
+
+/* ---------- Calculator result ---------- */
+
+.ul-estimate {
+  display: grid;
+  gap: var(--ul-space-5);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--ul-ink);
+  color: var(--ul-white);
+}
+
+.ul-estimate-figure {
+  color: var(--ul-yellow);
+  font-size: var(--ul-text-xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--ul-tracking-title);
+  font-variant-numeric: lining-nums;
+}
+
+.ul-estimate dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ul-space-2) var(--ul-space-5);
+}
+
+.ul-estimate dt {
+  color: #c9c6bf;
+}
+
+.ul-estimate dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+}
+
+/* ---------- Pictures ---------- */
+
+.ul-photo {
+  margin: 0;
+}
+
+.ul-photo img {
+  width: 100%;
+  aspect-ratio: var(--ul-ratio, 16 / 9);
+  object-fit: cover;
+  background: var(--ul-plaster);
+}
+
+.ul-photo figcaption {
+  margin-top: var(--ul-space-2);
+  color: var(--ul-muted);
+  font-size: var(--ul-text-sm);
+}
+
+/* ---------- Page furniture ---------- */
+
+.ul-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ul-space-3) var(--ul-space-6);
+  padding-block: var(--ul-space-3);
+}
+
+.ul-header-logo {
+  flex: none;
+}
+
+.ul-header-logo img {
+  width: auto;
+  height: 3.5rem;
+}
+
+.ul-nav {
+  display: flex;
+  gap: var(--ul-space-6);
+  margin: 0 auto 0 0;
+  padding: 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.ul-nav a {
+  display: block;
+  padding-block: 0.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ul-nav a:hover,
+.ul-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.3em;
+}
+
+/* Phone: the links move to a second row and wrap. No menu button, no script. */
+@media (max-width: 47.99rem) {
+  .ul-header-logo img {
+    height: 3rem;
+  }
+
+  .ul-header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .ul-nav {
+    flex-wrap: wrap;
+    gap: 0 var(--ul-space-5);
+    font-size: var(--ul-text-sm);
+  }
+}
+
+.ul-footer {
+  background: var(--ul-ink);
+  color: var(--ul-white);
+}
+
+.ul-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--ul-space-6);
+  padding-block: var(--ul-space-8);
+}
+
+.ul-footer ul {
+  display: grid;
+  gap: var(--ul-space-2);
+  margin: var(--ul-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-footer a {
+  text-decoration: none;
+}
+
+.ul-footer a:hover {
+  color: var(--ul-yellow);
+  text-decoration: underline;
+}
+
+/* The name returns at full width: UMZUGS, the line, LINIE. */
+.ul-footer-sign {
+  padding-block: var(--ul-space-6);
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+/* WhatsApp button that stays in the corner of the screen. Its green is enough to lift it off any ground. */
+.ul-fab {
+  position: fixed;
+  right: var(--ul-margin);
+  bottom: var(--ul-margin);
+  z-index: 50;
+}
+
+/* ---------- Article text ---------- */
+
+.ul-prose {
+  max-width: var(--ul-measure);
+}
+
+.ul-prose > * + * {
+  margin-top: 1.25em;
+}
+
+.ul-prose > h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.ul-prose > h3 {
+  margin-top: 1.8em;
+}
+
+.ul-prose > h2 + *,
+.ul-prose > h3 + * {
+  margin-top: 0.7em;
+}
+
+.ul-prose ul,
+.ul-prose ol {
+  display: grid;
+  gap: 0.5em;
+  padding-left: 2em;
+}
+
+.ul-prose ul {
+  list-style: none;
+}
+
+.ul-prose ul > li {
+  position: relative;
+}
+
+.ul-prose ul > li::before {
+  content: '';
+  position: absolute;
+  top: 0.42em;
+  left: -2em;
+  width: 1.15em;
+  height: 0.87em;
+  background: currentColor;
+  clip-path: polygon(0 28%, 60% 28%, 60% 0, 100% 50%, 60% 100%, 60% 72%, 0 72%);
+}
+
+.ul-prose ol > li::marker {
+  font-weight: 800;
+}
+
+.ul-prose blockquote {
+  padding: var(--ul-space-5);
+  background: var(--ul-surface);
+  font-size: var(--ul-text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ul-prose table,
+.ul-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ul-prose th,
+.ul-table th {
+  padding: 0.75rem 1rem;
+  background: var(--ul-ink);
+  color: var(--ul-white);
+  font-weight: 700;
+  text-align: left;
+}
+
+.ul-prose td,
+.ul-table td {
+  padding: 0.75rem 1rem;
+  vertical-align: top;
+}
+
+.ul-prose tbody tr:nth-child(even) td,
+.ul-table tbody tr:nth-child(even) td {
+  background: var(--ul-surface);
+}
+
+@media (forced-colors: active) {
+  .ul-arrow,
+  .ul-line::before,
+  .ul-line::after,
+  .ul-steps > li::before,
+  .ul-steps > li::after,
+  .ul-steps::after,
+  .ul-faq summary::after,
+  .ul-prose ul > li::before {
+    background: CanvasText;
+  }
+}

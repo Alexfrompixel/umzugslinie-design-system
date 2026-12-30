@@ -1,0 +1,583 @@
+---
+// Part one of the style guide: the brand. Idea, logo, colour, type, the line, photographs, uses and print.
+import Photo from '../components/Photo.astro';
+import Route from '../components/Route.astro';
+import Tape from '../components/Tape.astro';
+import Field from '../components/Field.astro';
+import FlyerA6 from '../templates/FlyerA6.astro';
+import Ad from '../templates/Ad.astro';
+import Og from '../templates/Og.astro';
+
+import van from '../photos/brand-van.jpg';
+import boxes from '../photos/brand-boxes.jpg';
+import boxStickers from '../photos/brand-box-stickers.jpg';
+import mover from '../photos/brand-mover.jpg';
+import card from '../photos/brand-card.jpg';
+import tape from '../photos/brand-tape.jpg';
+import arrived from '../photos/life-arrived.jpg';
+import label from '../photos/life-label.jpg';
+import vanLoaded from '../photos/life-van-loaded.jpg';
+import stairwell from '../photos/life-stairwell.jpg';
+import kitchen from '../photos/life-kitchen.jpg';
+import senior from '../photos/life-senior.jpg';
+import family from '../photos/life-family.jpg';
+import keys from '../photos/life-keys.jpg';
+import halteverbot from '../photos/life-halteverbot.jpg';
+import door from '../photos/life-door.jpg';
+
+// WCAG contrast ratio of two hex colours.
+const lum = (hex: string) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a: string, b: string) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+const colours = [
+  { name: 'Signalgelb', token: '--ul-yellow', hex: '#FFD60A', rgb: '255 214 10', cmyk: '0 / 15 / 95 / 0', use: 'Signs, fields, the main action.', fg: '#111111' },
+  { name: 'Schwarz', token: '--ul-ink', hex: '#111111', rgb: '17 17 17', cmyk: 'Text 0 / 0 / 0 / 100, areas 60 / 40 / 40 / 100', use: 'Text, the line, dark fields.', fg: '#FFFFFF' },
+  { name: 'Weiß', token: '--ul-white', hex: '#FFFFFF', rgb: '255 255 255', cmyk: 'Paper white', use: 'The ground of every page.', fg: '#111111' },
+  { name: 'Putz', token: '--ul-plaster', hex: '#E9E7E2', rgb: '233 231 226', cmyk: '0 / 1 / 3 / 9', use: 'The tone step between two surfaces.', fg: '#111111' },
+  { name: 'Karton', token: '--ul-kraft', hex: '#C39B6C', rgb: '195 155 108', cmyk: '0 / 21 / 45 / 24', use: 'Notes and labels. In print: real kraft paper.', fg: '#111111' },
+  { name: 'Asphalt', token: '--ul-asphalt', hex: '#55524C', rgb: '85 82 76', cmyk: '0 / 4 / 11 / 67', use: 'Secondary text.', fg: '#FFFFFF' },
+];
+
+const functional = [
+  { name: 'Rot', token: '--ul-red', hex: '#C8171D', use: 'Errors in forms.', fg: '#FFFFFF' },
+  { name: 'Grün', token: '--ul-green', hex: '#1B7F3B', use: 'Confirmations.', fg: '#FFFFFF' },
+  { name: 'WhatsApp', token: '--ul-whatsapp', hex: '#25D366', use: 'Only the WhatsApp button.', fg: '#111111' },
+];
+
+const pairs = [
+  { bg: '#FFD60A', fg: '#111111', use: 'Signs, buttons, fields' },
+  { bg: '#FFFFFF', fg: '#111111', use: 'Text' },
+  { bg: '#111111', fg: '#FFFFFF', use: 'Text on dark fields' },
+  { bg: '#111111', fg: '#FFD60A', use: 'Figures, hover' },
+  { bg: '#E9E7E2', fg: '#111111', use: 'Text on Putz' },
+  { bg: '#C39B6C', fg: '#111111', use: 'Notes' },
+  { bg: '#FFFFFF', fg: '#55524C', use: 'Secondary text' },
+  { bg: '#E9E7E2', fg: '#55524C', use: 'Secondary text on Putz' },
+  { bg: '#FFFFFF', fg: '#C8171D', use: 'Error messages' },
+  { bg: '#25D366', fg: '#111111', use: 'WhatsApp button' },
+].map((p) => ({ ...p, ratio: ratio(p.bg, p.fg) }));
+
+// The build stops when a pair we allow drops below the AA threshold for text.
+for (const p of pairs) {
+  if (p.ratio < 4.5) throw new Error(`Contrast ${p.fg} on ${p.bg} is ${p.ratio.toFixed(2)}, below 4.5`);
+}
+
+const never = [
+  { bg: '#FFFFFF', fg: '#FFD60A', use: 'Yellow text on white' },
+  { bg: '#FFD60A', fg: '#FFFFFF', use: 'White text on yellow' },
+].map((p) => ({ ...p, ratio: ratio(p.bg, p.fg) }));
+
+const weights = [
+  { w: 900, name: 'Black 900', use: 'Titles and signs, in capitals.' },
+  { w: 800, name: 'ExtraBold 800', use: 'Small headings and buttons.' },
+  { w: 700, name: 'Bold 700', use: 'Labels, links, units.' },
+  { w: 500, name: 'Medium 500', use: 'Lead text and what people type.' },
+  { w: 400, name: 'Regular 400', use: 'Running text.' },
+];
+
+const places = ['Kreuzberg', 'Pankow', 'Neukölln', 'Spandau', 'Wedding', 'Steglitz', 'Köpenick', 'Lichtenberg', 'Potsdam', 'Bernau', 'Falkensee'];
+
+const promptBase = `Photorealistic editorial photograph. [SCENE: who, where, doing what.]
+Kraft cardboard moving boxes; one box carries a yellow paper sticker that
+reproduces the reference image exactly (logo-yellow.png or symbol-yellow.png).
+Sticker flat, sharp, readable; no other text.
+Natural overcast daylight, muted warm neutral tones of plaster, wood and
+cardboard; the yellow sticker is the only saturated colour.
+35mm lens, eye level, sharp, no HDR, no lens flare, no watermark.`;
+---
+
+<section class="ul-section" id="idea">
+  <div class="ul-wrap">
+    <div class="ul-grid">
+      <div class="g-c5 ul-stack ul-reveal">
+        <h2>The idea</h2>
+        <p class="g-statement">One line carries a home from the old address to the new one.</p>
+        <p>
+          The name says it: Umzug plus Linie. The logo is a sign: a yellow plate, black capitals, an arrow. It reads the way a street sign does, at a glance and from
+          across the road. Everything else in the system is built from the same three things.
+        </p>
+        <p><strong>Clear, reliable, local, direct.</strong> Not cute, not corporate.</p>
+      </div>
+      <Photo class="g-c7 g-end ul-reveal" src={tape} alt="Yellow packing tape printed with UMZUGS, an arrow and LINIE, running over the edge of a cardboard box" width={1600} />
+    </div>
+
+    <div class="ul-grid g-sub g-objects" lang="de">
+      <div class="g-c4 ul-reveal">
+        <div class="g-object ul-on-yellow"><p class="ul-title">Umzug in Berlin</p></div>
+        <h3 lang="en">The sign</h3>
+        <p lang="en">A yellow plate with black capitals. It carries the name, the price and the main action.</p>
+      </div>
+      <div class="g-c4 ul-reveal">
+        <div class="g-object ul-on-plaster"><span class="ul-line" aria-hidden="true"></span></div>
+        <h3 lang="en">The line</h3>
+        <p lang="en">The arrow from the logo. It joins two places, two prices or two steps, and always points on.</p>
+      </div>
+      <div class="g-c4 ul-reveal">
+        <div class="g-object ul-on-kraft">
+          <div>
+            <p class="ul-heading">Küche</p>
+            <p>Vorsicht, Glas. Oben stapeln.</p>
+          </div>
+        </div>
+        <h3 lang="en">The box</h3>
+        <p lang="en">Kraft cardboard with a short label. It holds notes, tips and things said in passing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="logo">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Logo</h2>
+      <p class="ul-lead">
+        Two drawings do all the work: the sign with the full name and the square symbol. Use the files as they are. Never rebuild
+        the logo from type.
+      </p>
+    </div>
+
+    <div class="ul-grid" style="gap: var(--ul-space-1)">
+      <div class="g-c8 g-demo g-logo-stage ul-reveal">
+        <img src="/brand/logo.svg" alt="Umzugslinie logo: yellow plate, UMZUGS, an arrow, LINIE" width="644" height="469" />
+      </div>
+      <div class="g-c4 g-demo g-logo-stage g-logo-stage--symbol ul-reveal">
+        <img src="/brand/symbol.svg" alt="Umzugslinie symbol: UL above an arrow on a yellow square" width="400" height="400" />
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Versions</h3>
+      <p>
+        The yellow sign is the first choice and works on white, on photographs and on cardboard. On a yellow field use the black
+        version, on black the white one. One-colour print takes the black version.
+      </p>
+      <div class="ul-grid" style="gap: var(--ul-space-1)">
+        <div class="g-c3 g-half-sm g-variant" style="background: var(--ul-white)">
+          <img src="/brand/logo.svg" alt="Logo as a yellow sign on white" width="644" height="469" loading="lazy" />
+        </div>
+        <div class="g-c3 g-half-sm g-variant" style="background: var(--ul-yellow)">
+          <img src="/brand/logo-black.svg" alt="Black logo on a yellow field" width="644" height="469" loading="lazy" />
+        </div>
+        <div class="g-c3 g-half-sm g-variant" style="background: var(--ul-ink)">
+          <img src="/brand/logo-white.svg" alt="White logo on black" width="644" height="469" loading="lazy" />
+        </div>
+        <div class="g-c3 g-half-sm g-variant" style="background: var(--ul-kraft)">
+          <img src="/brand/logo-black.svg" alt="Black logo on cardboard" width="644" height="469" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="ul-grid g-sub">
+      <div class="g-c6">
+        <h3>Clear space</h3>
+        <p style="margin: var(--ul-space-2) 0 var(--ul-space-5)">
+          Keep one eighth of the logo's width free on every side. The darker band shows that room. The yellow plate itself is part
+          of the logo and is never cropped.
+        </p>
+        <div class="g-clear">
+          <img src="/brand/logo.svg" alt="Logo with its clear space" width="644" height="469" loading="lazy" />
+        </div>
+      </div>
+      <div class="g-c6">
+        <h3>Smallest size</h3>
+        <p style="margin: var(--ul-space-2) 0 var(--ul-space-5)">
+          The sign: 96 px wide on screen, 24 mm in print. Below that the symbol takes over, down to 16 px. For round crops
+          (WhatsApp, Google) use <code>avatar.svg</code>, which has extra room.
+        </p>
+        <div class="g-sizes">
+          <figure>
+            <img src="/brand/logo.svg" alt="Logo at 96 pixels" width="96" height="70" loading="lazy" />
+            <figcaption class="g-meta">96 px</figcaption>
+          </figure>
+          <figure>
+            <img src="/brand/symbol.svg" alt="Symbol at 48 pixels" width="48" height="48" loading="lazy" />
+            <figcaption class="g-meta">48 px</figcaption>
+          </figure>
+          <figure>
+            <img src="/brand/symbol.svg" alt="Symbol at 24 pixels" width="24" height="24" loading="lazy" />
+            <figcaption class="g-meta">24 px</figcaption>
+          </figure>
+          <figure>
+            <img src="/brand/symbol.svg" alt="Symbol at 16 pixels" width="16" height="16" loading="lazy" />
+            <figcaption class="g-meta">16 px</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Not like this</h3>
+      <p>A sign that is bent, repainted or half hidden stops being a sign.</p>
+      <div class="ul-grid" style="gap: var(--ul-space-1) var(--ul-space-1)">
+        <figure class="g-c3 g-half-sm">
+          <div class="g-dont"><img src="/brand/logo.svg" alt="" width="644" height="469" loading="lazy" style="transform: scaleX(1.5)" /></div>
+          <figcaption class="g-meta">Do not stretch or squeeze.</figcaption>
+        </figure>
+        <figure class="g-c3 g-half-sm">
+          <div class="g-dont"><img src="/brand/logo.svg" alt="" width="644" height="469" loading="lazy" style="filter: hue-rotate(150deg)" /></div>
+          <figcaption class="g-meta">Do not change the colours.</figcaption>
+        </figure>
+        <figure class="g-c3 g-half-sm">
+          <div class="g-dont g-dont--photo">
+            <img class="g-dont-bg" src={stairwell.src} alt="" loading="lazy" />
+            <img src="/brand/logo-black.svg" alt="" width="644" height="469" loading="lazy" />
+          </div>
+          <figcaption class="g-meta">No bare logo on a photograph. Use the sign.</figcaption>
+        </figure>
+        <figure class="g-c3 g-half-sm">
+          <div class="g-dont"><img src="/brand/logo.svg" alt="" width="644" height="469" loading="lazy" style="rotate: -14deg" /></div>
+          <figcaption class="g-meta">Do not tilt it in a layout.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section" id="colour">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Colour</h2>
+      <p class="ul-lead">
+        White ground, black ink, one yellow. Yellow is a field or a sign, never a text colour on white. Putz, Karton and Asphalt
+        come from the photographs and stay in the background.
+      </p>
+    </div>
+
+    <div class="g-ratio g-tray ul-reveal" role="img" aria-label="Share of a typical page: white 55 percent, yellow 25, black 12, Putz 5, Karton 3">
+      <div style="flex: 55; background: var(--ul-white)">White 55%</div>
+      <div style="flex: 25; background: var(--ul-yellow)">Yellow 25%</div>
+      <div style="flex: 12; background: var(--ul-ink)"></div>
+      <div style="flex: 5; background: var(--ul-plaster)"></div>
+      <div style="flex: 3; background: var(--ul-kraft)"></div>
+    </div>
+
+    <div class="g-swatches g-tray">
+      {
+        colours.map((c) => (
+          <div class="g-swatch ul-reveal" style={`background:${c.hex};color:${c.fg};`}>
+            <b>{c.name}</b>
+            <span>
+              <code>{c.token}</code>
+              <br />
+              {c.hex} · RGB {c.rgb}
+              <br />
+              {c.use}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="g-sub">
+      <h3>Function colours</h3>
+      <p>Three colours with one job each. They never decorate.</p>
+      <div class="g-swatches g-tray">
+        {
+          functional.map((c) => (
+            <div class="g-swatch" style={`background:${c.hex};color:${c.fg};min-height:7.5rem`}>
+              <b>{c.name}</b>
+              <span>
+                <code>{c.token}</code> · {c.hex}
+                <br />
+                {c.use}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Pairs that work</h3>
+      <p>Contrast ratios are calculated from the tokens when this page is built. Text needs 4.5 to 1 or more.</p>
+      <div class="g-pairs g-tray">
+        {
+          pairs.map((p) => (
+            <div class="g-pair" style={`background:${p.bg};color:${p.fg};`}>
+              <b class="ul-figures">{p.ratio.toFixed(1)} : 1</b>
+              <span>{p.use}</span>
+            </div>
+          ))
+        }
+        {
+          never.map((p) => (
+            <div class="g-pair" style={`background:${p.bg};color:#111111;`}>
+              <b class="ul-figures" style={`color:${p.fg}`}>{p.ratio.toFixed(1)} : 1</b>
+              <span><strong>Never.</strong> {p.use}.</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Print values</h3>
+      <p>
+        CMYK values are converted from sRGB and are a starting point. Ask the printer for a proof before the first run. For van foil
+        and stickers, match against a printed sample, not a screen.
+      </p>
+      <table class="ul-table">
+        <thead>
+          <tr><th>Name</th><th>HEX</th><th>CMYK</th></tr>
+        </thead>
+        <tbody>
+          {colours.map((c) => <tr><td><strong>{c.name}</strong></td><td>{c.hex}</td><td>{c.cmyk}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-yellow" id="type">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Type</h2>
+      <p class="ul-lead">
+        One family: Work Sans, the typeface the logo is drawn from. Black capitals for signs, regular weights for reading. Open
+        licence, served from our own domain.
+      </p>
+    </div>
+
+    <p class="g-glyphs ul-reveal" lang="de" aria-label="Work Sans Black specimen">Ää ß 135 €</p>
+
+    <div class="ul-grid g-sub">
+      <div class="g-c6">
+        <h3>Five weights</h3>
+        <ul class="g-weights" style="margin-top: var(--ul-space-5)">
+          {
+            weights.map((w) => (
+              <li>
+                <b style={`font-weight:${w.w}`}>{w.name}</b>
+                <span>{w.use}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="g-c6">
+        <h3>Rules</h3>
+        <ul class="g-list" style="margin-top: var(--ul-space-5)">
+          <li>Capitals only for titles, buttons and stickers. A title stays under about 32 characters.</li>
+          <li>No italics and no second typeface. Emphasis is weight.</li>
+          <li>Left aligned. Running text is at most 68 characters wide.</li>
+          <li>German compounds are long: pages set <code>lang="de"</code> and titles hyphenate by themselves.</li>
+          <li>Prices use lining, tabular figures: class <code>ul-figures</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="g-sub" lang="de">
+      <h3 lang="en">Five sizes</h3>
+      <p lang="en">Two do the visible work: one very large, one for reading. Sizes grow with the screen between the two values given.</p>
+      <div class="g-scale g-demo">
+        <div>
+          <p class="ul-display">Umzug in Berlin</p>
+          <p class="g-meta" lang="en">Page title · <code>--ul-text-2xl</code> · 40 to 120 px · Black 900 · capitals</p>
+        </div>
+        <div>
+          <p class="ul-title">Was kostet ein Umzug?</p>
+          <p class="g-meta" lang="en">Section title · <code>--ul-text-xl</code> · 32 to 56 px · Black 900 · capitals</p>
+        </div>
+        <div>
+          <p class="ul-heading">Halteverbot rechtzeitig beantragen</p>
+          <p class="g-meta" lang="en">Small heading and lead · <code>--ul-text-lg</code> · 20 to 24 px · ExtraBold 800 or Medium 500</p>
+        </div>
+        <div>
+          <p>Wir tragen, fahren und stellen auf. Abgerechnet wird nach Zeit.</p>
+          <p class="g-meta" lang="en">Text · <code>--ul-text-base</code> · 18 px · Regular 400 · line height 1.5</p>
+        </div>
+        <div>
+          <p class="ul-small">Antwort meist innerhalb einer Stunde.</p>
+          <p class="g-meta" lang="en">Small · <code>--ul-text-sm</code> · 15 px · captions, hints, legal lines</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section" id="line">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>The line</h2>
+      <p class="ul-lead">
+        The arrow from the logo is the brand's one graphic device. It points right or down, is solid black or solid yellow, and
+        always joins two things.
+      </p>
+    </div>
+
+    <div class="ul-grid">
+      <div class="g-c7 g-demo g-anatomy ul-reveal">
+        <span class="ul-line" role="img" aria-label="The line: a thick shaft and a triangular head"></span>
+      </div>
+      <div class="g-c5 g-center">
+        <ul class="g-list">
+          <li>The shaft is 44% as thick as the head is high.</li>
+          <li>The head is 53% as long as it is high.</li>
+          <li><code>ul-line</code> stretches to fill the room between two things.</li>
+          <li><code>ul-arrow</code> is the short form, the height of a capital letter, for buttons and links.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="g-sub" data-play>
+      <h3>From A to B</h3>
+      <p>Two names and the line between them: the logo's own grammar, used for routes, districts and before and after. Try it.</p>
+      <div class="g-demo g-play" lang="de">
+        <div class="g-play-controls">
+          <Field label="Von" name="play-from" type="select" options={places} value="Kreuzberg" required />
+          <Field label="Nach" name="play-to" type="select" options={places} value="Pankow" required />
+        </div>
+        <Route from="Kreuzberg" to="Pankow" />
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Tape</h3>
+      <p>The name and the line, repeated, as on the packing tape. It closes one field of colour and opens the next. At most twice on a page.</p>
+      <Tape />
+      <Tape ink />
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="photos">
+  <div class="ul-wrap">
+    <div class="ul-grid">
+      <div class="g-c5 ul-stack ul-reveal">
+        <h2>Photographs</h2>
+        <p class="ul-lead">
+          Real places in Berlin and Brandenburg, daylight, cardboard, and one saturated colour: our yellow. People are customers
+          arriving, not models posing.
+        </p>
+      </div>
+      <ul class="g-c7 g-list g-end ul-reveal">
+        <li>Daylight from a window or an overcast sky. No flash, no filters.</li>
+        <li>Altbau stairwells, parquet, cobblestones, a white van. The city is recognisable.</li>
+        <li>Yellow appears only on our sticker, tape or sign. Keep other strong colours out of the frame.</li>
+        <li>Customers are shown arriving and unpacking. The crew is photographed on real jobs, never generated.</li>
+        <li>Crops: 16:9 wide, 4:5 tall, 1:1 for ads. Square corners, no frames.</li>
+      </ul>
+    </div>
+
+    <div class="ul-grid g-photos" style="margin-top: var(--ul-space-7)">
+      <Photo class="g-c8 ul-reveal" src={arrived} alt="A woman sits on the parquet floor of her new flat, leaning against moving boxes with a mug of coffee" width={1600} />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={door} alt="A stack of moving boxes with yellow stickers in front of a green Altbau door" ratio="4/5" />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={label} alt="Hands write Küche on a moving box with a black marker" ratio="3/2" />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={stairwell} alt="Three moving boxes and a hand truck on the landing of an Altbau stairwell" ratio="3/2" />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={keys} alt="A hand holds keys in front of a moving box with the Umzugslinie sticker" ratio="3/2" />
+      <Photo class="g-c6 ul-reveal" src={vanLoaded} alt="An open, neatly loaded box van in front of Berlin Altbau houses" />
+      <Photo class="g-c6 ul-reveal" src={kitchen} alt="A couple unpack plates from a box labelled Küche in their new kitchen" />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={senior} alt="An older woman places a framed photograph on a shelf in her new flat" ratio="3/2" />
+      <Photo class="g-c4 g-half-sm ul-reveal" src={family} alt="A family carries moving boxes along the garden path of a house in Brandenburg" ratio="3/2" />
+      <Photo class="g-c4 ul-reveal" src={halteverbot} alt="A Berlin street with a parking bay kept free by two temporary no-stopping signs" ratio="3/2" />
+    </div>
+    <p class="g-meta" style="margin-top: var(--ul-space-4); max-width: var(--ul-measure)">
+      First set, December 2026: generated in Higgsfield with the logo files as reference. Replace them picture by picture with
+      photographs from real jobs.
+    </p>
+
+    <div class="g-sub">
+      <h3>Prompt base</h3>
+      <p>Every generated picture starts from this text, so the set stays one family. Attach the logo or symbol PNG as reference.</p>
+      <pre class="g-code"><code>{promptBase}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section" id="use">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>In use</h2>
+      <p class="ul-lead">The sign goes on everything that moves: the van, the boxes, the tape, the crew.</p>
+    </div>
+    <div class="ul-grid g-photos">
+      <Photo class="g-c8 ul-reveal" src={van} alt="White box van with the Umzugslinie sign on the side" width={1600} caption="Van: the sign on the box body, as large as the panel allows. Nothing else on the vehicle." />
+      <Photo class="g-c4 ul-reveal" src={mover} alt="A mover carries a box up an Altbau staircase; the sign is on the back of his black hoodie" ratio="4/5" caption="Workwear: the sign on the back of a black hoodie." />
+      <Photo class="g-c4 ul-reveal" src={boxes} alt="Two cardboard boxes with the logo and the symbol" ratio="3/2" caption="Boxes: the logo on the long side, the symbol on the short side." />
+      <Photo class="g-c4 ul-reveal" src={boxStickers} alt="Boxes with stickers placed at an angle" ratio="3/2" caption="A sticker on a real box may sit at an angle. A logo in a layout never does." />
+      <Photo class="g-c4 ul-reveal" src={card} alt="Business cards: yellow front with the logo, white back with contact details" ratio="3/2" caption="Business card: yellow front, white back. The name and number shown are placeholders." />
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="print">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Print and ads</h2>
+      <p class="ul-lead">Three templates built from the same tokens and type. Each has its own page at real size for export.</p>
+    </div>
+
+    <div class="ul-grid">
+      <div class="g-c4 ul-stack">
+        <h3>Flyer A6</h3>
+        <p>105 × 148 mm plus 3 mm bleed. Front: the sign and the price. Back: three services and one way to reach us.</p>
+        <p>
+          The QR code opens <strong>umzugslinie.de/wa</strong>, which forwards to WhatsApp. A printed flyer stays valid when the
+          phone number changes.
+        </p>
+        <p><a class="ul-link" href="/templates/flyer-a6/">Open at real size <span class="ul-arrow" aria-hidden="true"></span></a></p>
+      </div>
+      <div class="g-c8 g-boards" lang="de">
+        <div class="g-board g-board--flyer"><FlyerA6 /></div>
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Kleinanzeigen pictures</h3>
+      <p>
+        1200 × 900 px, the first picture of each listing: one service, one photograph, the price. The title is large enough to read
+        in the search results.
+      </p>
+      <p style="margin-bottom: var(--ul-space-5)">
+        <a class="ul-link" href="/templates/kleinanzeigen/">Open at real size <span class="ul-arrow" aria-hidden="true"></span></a>
+      </p>
+      <div class="g-boards" lang="de">
+        <div class="g-board g-board--ad"><Ad title="Komplettumzug" photo={vanLoaded} alt="Beladener Transporter vor einem Berliner Altbau" /></div>
+        <div class="g-board g-board--ad"><Ad title="Umzugshelfer" photo={stairwell} alt="Umzugskartons und Sackkarre im Treppenhaus" /></div>
+        <div class="g-board g-board--ad"><Ad title="Möbeltransport" photo={door} alt="Umzugskartons vor einer Haustür" /></div>
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3>Link preview and avatar</h3>
+      <p>
+        The preview appears when the site is shared in WhatsApp. The avatar is the symbol with extra room, so a round crop cuts
+        nothing. <a class="ul-link" href="/templates/og/">Open the preview at real size <span class="ul-arrow" aria-hidden="true"></span></a>
+      </p>
+      <div class="g-boards">
+        <div class="g-board g-board--og" lang="de"><Og /></div>
+        <figure class="g-avatar">
+          <img src="/brand/avatar.svg" alt="Avatar, square crop" width="120" height="120" loading="lazy" />
+          <figcaption class="g-meta">Kleinanzeigen</figcaption>
+        </figure>
+        <figure class="g-avatar g-avatar--round">
+          <img src="/brand/avatar.svg" alt="Avatar, round crop" width="120" height="120" loading="lazy" />
+          <figcaption class="g-meta">WhatsApp, Google</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The one live thing on this page: pick two places and the line joins them.
+  const root = document.querySelector('[data-play]');
+  if (root) {
+    const [from, to] = root.querySelectorAll('select');
+    const [a, b] = root.querySelectorAll('.ul-route > span:not(.ul-line)');
+    const draw = () => {
+      a.textContent = from.value;
+      b.textContent = to.value;
+    };
+    from.addEventListener('change', draw);
+    to.addEventListener('change', draw);
+  }
+</script>

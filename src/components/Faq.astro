@@ -1,0 +1,21 @@
+---
+// Questions that open and close without script. The first one can start open.
+interface Props {
+  items: { q: string; a: string }[];
+  open?: number;
+}
+const { items, open } = Astro.props;
+---
+
+<div class="ul-faq">
+  {
+    items.map((item, i) => (
+      <details open={i === open}>
+        <summary>{item.q}</summary>
+        <div class="ul-faq-body">
+          <p>{item.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>

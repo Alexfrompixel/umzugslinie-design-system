@@ -1,0 +1,228 @@
+/* Print and ad templates. Real sizes: millimetres for print, pixels for screens.
+   The text in them is set as paragraphs: these are pictures of printed pieces, not page headings. */
+
+.t-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  overflow: hidden;
+  font-family: var(--ul-font);
+  line-height: 1.3;
+}
+
+.t-caps {
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* ---------- Flyer A6: 105 x 148 mm plus 3 mm bleed on every side ---------- */
+
+.t-flyer {
+  width: 111mm;
+  height: 154mm;
+}
+
+.t-flyer--front {
+  justify-content: space-between;
+  padding: 11mm 10mm 10mm;
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.t-flyer--front img {
+  width: 58mm;
+  height: auto;
+}
+
+.t-flyer-title {
+  font-size: 8.9mm;
+}
+
+.t-flyer-prices {
+  display: flex;
+  align-items: flex-end;
+  gap: 4mm;
+}
+
+.t-flyer-prices .ul-line {
+  --ul-head: 7mm;
+  align-self: flex-start;
+  height: 12.5mm;
+}
+
+.t-flyer-figure {
+  display: block;
+  font-size: 14.5mm;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.t-flyer-unit {
+  display: block;
+  margin-top: 1.8mm;
+  font-size: 3.5mm;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.t-flyer--back {
+  background: var(--ul-white);
+  color: var(--ul-ink);
+}
+
+.t-flyer--back > img {
+  width: 100%;
+  height: 47mm;
+  object-fit: cover;
+}
+
+.t-flyer-list {
+  display: grid;
+  gap: 3.4mm;
+  margin: 0;
+  padding: 7mm 10mm 0;
+  list-style: none;
+}
+
+.t-flyer-list .t-caps {
+  font-size: 5.6mm;
+}
+
+.t-flyer-list span {
+  display: block;
+  margin-top: 0.8mm;
+  font-size: 3.5mm;
+  font-weight: 500;
+}
+
+.t-flyer-contact {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+  margin-top: auto;
+  padding: 7mm 10mm 10mm;
+  background: var(--ul-yellow);
+}
+
+.t-flyer-contact svg {
+  flex: none;
+  width: 27mm;
+  height: 27mm;
+}
+
+.t-flyer-contact .t-caps {
+  font-size: 6.4mm;
+}
+
+.t-flyer-contact span {
+  display: block;
+  margin-top: 1.6mm;
+  font-size: 3.6mm;
+  font-weight: 700;
+}
+
+/* ---------- Kleinanzeigen picture: 1200 x 900 px ---------- */
+
+.t-ad {
+  width: 1200px;
+  height: 900px;
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.t-ad > img {
+  width: 100%;
+  height: 620px;
+  object-fit: cover;
+}
+
+/* Two classes: it must win over the photo rule above. */
+.t-ad .t-ad-plate {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 250px;
+  height: auto;
+}
+
+.t-ad-band {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 48px;
+}
+
+.t-ad-title {
+  font-size: 88px;
+}
+
+.t-ad-price {
+  flex: none;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.t-ad-price b {
+  display: block;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Link preview: 1200 x 630 px ---------- */
+
+.t-og {
+  flex-direction: row;
+  align-items: center;
+  gap: 72px;
+  width: 1200px;
+  height: 630px;
+  padding: 0 80px;
+  background: var(--ul-yellow);
+  color: var(--ul-ink);
+}
+
+.t-og img {
+  flex: none;
+  width: 420px;
+  height: auto;
+}
+
+.t-og-title {
+  font-size: 56px;
+}
+
+.t-og-url {
+  margin-top: 28px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* A page that holds only artboards, for export. */
+.t-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  background: var(--ul-plaster);
+}
+
+@media print {
+  .t-page {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .t-art {
+    break-after: page;
+  }
+}

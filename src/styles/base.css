@@ -1,0 +1,277 @@
+/* Base: fonts, reset, the frame and the type roles.
+   Bare elements are styled too, so Markdown articles need no classes. */
+
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/work-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/work-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+  font-family: var(--ul-font);
+  font-size: var(--ul-text-base);
+  font-weight: 400;
+  line-height: var(--ul-leading-text);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none; /* no faux bold, no faux italic */
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* The brand has no italics: emphasis is weight. */
+em,
+i,
+cite,
+address {
+  font-style: normal;
+  font-weight: 600;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--ul-ink);
+  color: var(--ul-yellow);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Type roles ---------- */
+
+h1,
+.ul-display {
+  font-size: var(--ul-text-2xl);
+  font-weight: 900;
+  line-height: var(--ul-leading-tight);
+  letter-spacing: var(--ul-tracking-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+h2,
+.ul-title {
+  font-size: var(--ul-text-xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--ul-tracking-title);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+h3,
+.ul-heading {
+  font-size: var(--ul-text-lg);
+  font-weight: 800;
+  line-height: var(--ul-leading-snug);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+h4 {
+  font-size: var(--ul-text-base);
+  font-weight: 800;
+  line-height: var(--ul-leading-snug);
+}
+
+.ul-lead {
+  font-size: var(--ul-text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: var(--ul-measure);
+  text-wrap: pretty;
+}
+
+.ul-small,
+small {
+  font-size: var(--ul-text-sm);
+  line-height: 1.45;
+}
+
+.ul-muted {
+  color: var(--ul-muted);
+}
+
+.ul-figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Frame ---------- */
+
+.ul-wrap {
+  width: min(100% - 2 * var(--ul-margin), var(--ul-max));
+  margin-inline: auto;
+}
+
+.ul-section {
+  padding-block: calc(var(--ul-section) / 2);
+}
+
+/* A field changes the ground of a whole section. Nothing fades into anything. */
+.ul-on-yellow {
+  --ul-bg: var(--ul-yellow);
+  --ul-fg: var(--ul-ink);
+  --ul-muted: var(--ul-ink);
+  --ul-surface: var(--ul-white);
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+}
+
+.ul-on-ink {
+  --ul-bg: var(--ul-ink);
+  --ul-fg: var(--ul-white);
+  --ul-muted: #c9c6bf;
+  --ul-surface: #262522;
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+}
+
+.ul-on-plaster {
+  --ul-bg: var(--ul-plaster);
+  --ul-surface: var(--ul-white);
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+}
+
+.ul-on-kraft {
+  --ul-bg: var(--ul-kraft);
+  --ul-muted: var(--ul-ink);
+  --ul-surface: var(--ul-white);
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+}
+
+/* 12 columns, one gutter. Children place themselves with grid-column. */
+.ul-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ul-space-5) var(--ul-space-6);
+}
+
+.ul-stack > * + * {
+  margin-top: var(--ul-flow, var(--ul-space-5));
+}
+
+.ul-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Motion ---------- */
+
+/* Parts of a section rise into place as it enters. No fade: content below the fold stays visible
+   in full-page screenshots and for every reader. Without support the content simply stands there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands on purpose: a minifier that folds the timeline into the shorthand breaks the rule. */
+    .ul-reveal {
+      animation-name: ul-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes ul-rise {
+  from {
+    transform: translateY(1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .ul-no-print {
+    display: none !important;
+  }
+}

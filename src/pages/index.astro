@@ -1,0 +1,86 @@
+---
+// The style guide: one page, two parts. Part one is the brand, part two is the website.
+import Base from '../guide/Base.astro';
+import '../guide/guide.css';
+import '../templates/templates.css';
+import Brand from '../guide/Brand.astro';
+import Web from '../guide/Web.astro';
+import Button from '../components/Button.astro';
+import Photo from '../components/Photo.astro';
+import van from '../photos/brand-van.jpg';
+
+const sections = [
+  ['Idea', '#idea'],
+  ['Logo', '#logo'],
+  ['Colour', '#colour'],
+  ['Type', '#type'],
+  ['Line', '#line'],
+  ['Photos', '#photos'],
+  ['In use', '#use'],
+  ['Print', '#print'],
+  ['Website', '#web'],
+  ['Buttons', '#buttons'],
+  ['Forms', '#forms'],
+  ['Blocks', '#blocks'],
+  ['Articles', '#article'],
+  ['Files', '#files'],
+];
+---
+
+<Base title="Umzugslinie design system">
+  <header class="g-bar">
+    <div class="ul-wrap g-bar-in">
+      <a class="g-bar-home" href="#top">
+        <img src="/brand/symbol.svg" alt="" width="28" height="28" />
+        Umzugslinie
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          {sections.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="g-cover ul-on-yellow">
+      <div class="ul-wrap">
+        <h1>Design system</h1>
+        <div class="ul-grid g-cover-grid">
+          <div class="g-cover-text">
+            <p class="ul-lead">
+              The brand and the website of Umzugslinie, the moving company for Berlin and Brandenburg: logo, colour, type,
+              photographs, print pieces and every web component.
+            </p>
+            <div class="ul-actions">
+              <Button href="#idea" variant="dark">The brand</Button>
+              <Button href="#web" variant="outline">The website</Button>
+            </div>
+            <p class="ul-small">Version 1 · December 2026</p>
+          </div>
+          <Photo
+            class="g-cover-photo"
+            src={van}
+            alt="White box van with the yellow Umzugslinie sign on its side, parked in a Berlin street"
+            width={1600}
+            sizes="(min-width: 64rem) 58vw, 100vw"
+            eager
+          />
+        </div>
+      </div>
+    </section>
+
+    <Brand />
+    <Web />
+  </main>
+
+  <footer class="g-foot ul-on-ink">
+    <div class="ul-wrap">
+      <p><strong>Umzugslinie design system.</strong> Version 1, December 2026.</p>
+      <p class="g-meta">
+        Work Sans is used under the SIL Open Font License. The lifestyle photographs were generated and are placeholders until
+        photographs from real jobs replace them. German sample texts and the calculator figures are examples.
+      </p>
+    </div>
+  </footer>
+</Base>

@@ -1,0 +1,23 @@
+---
+// The price sign: what the start costs, the line, what every further hour costs.
+interface Props {
+  first: { amount: string; unit: string };
+  then: { amount: string; unit: string };
+}
+const { first, then } = Astro.props;
+---
+
+<div class="ul-price">
+  <div class="ul-price-row">
+    <p>
+      <span class="ul-price-figure">{first.amount}</span>
+      <span class="ul-price-unit">{first.unit}</span>
+    </p>
+    <span class="ul-line" role="img" aria-label="danach"></span>
+    <p>
+      <span class="ul-price-figure">{then.amount}</span>
+      <span class="ul-price-unit">{then.unit}</span>
+    </p>
+  </div>
+  <slot />
+</div>

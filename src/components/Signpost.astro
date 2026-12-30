@@ -1,0 +1,21 @@
+---
+// A list of destinations. Each row is one sign: title, one line of text, the arrow.
+interface Props {
+  items: { title: string; text?: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="ul-signpost">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href}>
+          <span class="ul-title">{item.title}</span>
+          <span>{item.text}</span>
+          <span class="ul-arrow" aria-hidden="true" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

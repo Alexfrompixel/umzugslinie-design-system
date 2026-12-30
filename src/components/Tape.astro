@@ -1,0 +1,26 @@
+---
+// Packing tape. Decoration only: the name is repeated, so screen readers skip it.
+interface Props {
+  ink?: boolean;
+  repeat?: number;
+  class?: string;
+}
+const { ink = false, repeat = 8, class: cls } = Astro.props;
+// Two equal halves: the track slides by half its width and starts again without a jump.
+const items = Array.from({ length: repeat * 2 });
+---
+
+<div class:list={['ul-tape', ink && 'ul-tape--ink', cls]} aria-hidden="true">
+  <div class="ul-tape-track">
+    {
+      items.map(() => (
+        <span class="ul-tape-item">
+          Umzugs
+          <span class="ul-line" />
+          Linie
+          <span class="ul-line" />
+        </span>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,12 @@
+---
+// A note on cardboard. The first line is the heading.
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<aside class="ul-note">
+  <p>{title}</p>
+  <slot />
+</aside>

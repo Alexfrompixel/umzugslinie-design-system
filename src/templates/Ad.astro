@@ -1,0 +1,22 @@
+---
+// Picture for a Kleinanzeigen listing, 1200 x 900 px. One service, one photo, the price.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { prices } from '../data/brand';
+
+interface Props {
+  title: string;
+  photo: ImageMetadata;
+  alt: string;
+}
+const { title, photo, alt } = Astro.props;
+---
+
+<div class="t-art t-ad">
+  <Image src={photo} alt={alt} width={1200} quality={82} />
+  <img class="t-ad-plate" src="/brand/logo.svg" alt="Umzugslinie" width="644" height="469" />
+  <div class="t-ad-band">
+    <p class="t-caps t-ad-title">{title}</p>
+    <p class="t-ad-price"><b>{prices.first.amount}</b>erste 2 Stunden</p>
+  </div>
+</div>

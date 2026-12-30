@@ -1,0 +1,428 @@
+---
+// Part two of the style guide: the website. Frame, buttons, forms, page blocks, article text and the files.
+import Button from '../components/Button.astro';
+import Field from '../components/Field.astro';
+import Choice from '../components/Choice.astro';
+import Segmented from '../components/Segmented.astro';
+import Signpost from '../components/Signpost.astro';
+import Price from '../components/Price.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import Note from '../components/Note.astro';
+import Estimate from '../components/Estimate.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { brand, districts, faq, nav, prices, services, steps, umland } from '../data/brand';
+
+const spaces = [
+  ['--ul-space-1', '4', 0.25],
+  ['--ul-space-2', '8', 0.5],
+  ['--ul-space-3', '12', 0.75],
+  ['--ul-space-4', '16', 1],
+  ['--ul-space-5', '24', 1.5],
+  ['--ul-space-6', '32', 2],
+  ['--ul-space-7', '48', 3],
+  ['--ul-space-8', '64', 4],
+  ['--ul-space-9', '96', 6],
+] as const;
+
+const tree = [
+  ['src/styles/', 'tokens.css, base.css, components.css. Import ul.css once in the layout.'],
+  ['src/components/', 'The Astro components shown on this page.'],
+  ['src/photos/', 'The photographs, ready for astro:assets.'],
+  ['src/data/brand.ts', 'Prices, services, districts and sample texts.'],
+  ['public/brand/', 'Logo, symbol, avatar and arrow as SVG, plus PNG exports.'],
+  ['public/fonts/', 'Work Sans variable, two subsets, with its licence.'],
+  ['src/templates/', 'Flyer A6, Kleinanzeigen picture, link preview.'],
+  ['src/guide/', 'This page. It is not copied to the website.'],
+  ['BRAND.md', 'The rules as plain text, for people and for AI tools.'],
+];
+
+const usage = `---
+// website/src/layouts/Page.astro
+import '../ds/styles/ul.css';
+import Header from '../ds/components/Header.astro';
+import Footer from '../ds/components/Footer.astro';
+---
+<html lang="de">
+  <head>
+    <link rel="preload" href="/fonts/work-sans-latin-wght-normal.woff2"
+          as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Header links={nav} action={{ label: 'Anfrage', href: '/anfrage/' }} />
+    <main><slot /></main>
+    <Footer columns={footer} />
+  </body>
+</html>`;
+
+const footerCols = [
+  { title: 'Leistungen', links: services.map((s) => ({ label: s.title, href: '#' })) },
+  { title: 'Unterwegs in', links: ['Berlin', ...umland.slice(0, 3)].map((p) => ({ label: p, href: '#' })) },
+  {
+    title: 'Rechtliches',
+    links: ['Impressum', 'Datenschutz', 'AGB'].map((p) => ({ label: p, href: '#' })),
+  },
+];
+---
+
+<section class="ul-section" id="web">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Website</h2>
+      <p class="ul-lead">
+        One CSS file and a set of Astro components. Everything below is the real component, not a picture of it.
+      </p>
+    </div>
+
+    <div class="ul-grid">
+      <div class="g-c7 ul-reveal">
+        <div class="g-frame" role="img" aria-label="The frame: equal margins and twelve columns">
+          {Array.from({ length: 12 }).map(() => <div />)}
+        </div>
+      </div>
+      <div class="g-c5 g-center">
+        <h3>The frame</h3>
+        <ul class="g-list" style="margin-top: var(--ul-space-4)">
+          <li>Margins of 16 to 40 px, the same on both sides at every width.</li>
+          <li>Content is at most 1312 px wide, on 12 columns: <code>ul-wrap</code> and <code>ul-grid</code>.</li>
+          <li>Sections stand 80 to 160 px apart: <code>ul-section</code>.</li>
+          <li>Layouts change at 768 and 1024 px.</li>
+          <li>Class names start with <code>ul-</code>, tokens with <code>--ul-</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ul-grid g-sub">
+      <div class="g-c5">
+        <h3>Space</h3>
+        <p style="margin-top: var(--ul-space-2)">
+          Nine steps on a 4 px base. Inside a block use the small steps, between blocks the large ones. Corners are square, and
+          nothing casts anything: surfaces are flat.
+        </p>
+      </div>
+      <ul class="g-c7 g-spaces">
+        {
+          spaces.map(([token, px, rem]) => (
+            <li>
+              <code>{token}</code>
+              <span class="ul-figures">{px} px</span>
+              <i style={`width:${rem}rem`} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="g-sub" lang="de">
+      <h3 lang="en">Fields</h3>
+      <p lang="en">
+        A section can change its whole ground with one class. Text, buttons and panels inside follow by themselves. Nothing fades
+        into anything.
+      </p>
+      <div class="g-fields g-tray">
+        <div style="background: var(--ul-white)">
+          <p><strong>Weiß</strong><br /><span lang="en">The default ground.</span></p>
+          <Button href="#web" size="sm">Preis berechnen</Button>
+        </div>
+        <div class="ul-on-yellow">
+          <p><strong>ul-on-yellow</strong><br /><span lang="en">Hero, price, the call to act.</span></p>
+          <Button href="#web" size="sm" variant="dark">Preis berechnen</Button>
+        </div>
+        <div class="ul-on-ink">
+          <p><strong>ul-on-ink</strong><br /><span lang="en">The calculator result, the footer.</span></p>
+          <Button href="#web" size="sm">Preis berechnen</Button>
+        </div>
+        <div class="ul-on-plaster">
+          <p><strong>ul-on-plaster</strong><br /><span lang="en">A quiet change of section.</span></p>
+          <Button href="#web" size="sm">Preis berechnen</Button>
+        </div>
+        <div class="ul-on-kraft">
+          <p><strong>ul-on-kraft</strong><br /><span lang="en">Tips and notes.</span></p>
+          <Button href="#web" size="sm" variant="dark">Preis berechnen</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="buttons">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Buttons and links</h2>
+      <p class="ul-lead">
+        A button is a small sign: capitals, square corners, an arrow. One main action per screen. The label is a verb and its
+        object, about 22 characters at most.
+      </p>
+    </div>
+
+    <div lang="de">
+      <div class="g-demo g-row ul-reveal">
+        <Button href="#buttons">Preis berechnen</Button>
+        <Button href="#buttons" variant="dark">Anfrage senden</Button>
+        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <Button href="#buttons" variant="whatsapp">WhatsApp schreiben</Button>
+        <Button href="#buttons" size="sm">Rückruf</Button>
+        <Button disabled>Wird gesendet</Button>
+      </div>
+      <div class="g-demo g-row ul-on-yellow">
+        <Button href="#buttons" variant="dark">Anfrage senden</Button>
+        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <a class="ul-link" href="#buttons">So rechnen wir ab <span class="ul-arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="g-demo g-row ul-on-ink">
+        <Button href="#buttons">Preis berechnen</Button>
+        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <a class="ul-link" href="#buttons">So rechnen wir ab <span class="ul-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    <div class="ul-grid g-sub">
+      <ul class="g-c6 g-list">
+        <li><strong>Yellow</strong> is the main action on white, black and Putz.</li>
+        <li><strong>Black</strong> is the main action on yellow and Karton.</li>
+        <li><strong>Outline</strong> is the second action next to a main one.</li>
+        <li><strong>Green</strong> only opens WhatsApp. It carries the WhatsApp mark and no arrow.</li>
+      </ul>
+      <ul class="g-c6 g-list">
+        <li>Buttons are 56 px high, 44 px in the small size: a thumb fits.</li>
+        <li>Hover swaps the two colours and moves the arrow. Pressing moves the button down by 2 px.</li>
+        <li>Keyboard focus draws a 3 px outline in the text colour.</li>
+        <li>A text link is bold and underlined. Hover marks it in yellow.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section" id="forms">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Forms</h2>
+      <p class="ul-lead">
+        Labels above the field, fields 56 px high, 18 px type. An error is said in words under the field, not shown by colour
+        alone. Optional fields say so.
+      </p>
+    </div>
+
+    <form class="g-demo g-form ul-reveal" lang="de" onsubmit="return false">
+      <Field label="Name" name="name" required autocomplete="name" />
+      <Field label="Telefon" name="tel" type="tel" required autocomplete="tel" inputmode="tel" hint="Für Rückfragen am Umzugstag." />
+      <Field label="Umzugstermin" name="date" type="date" required />
+      <Field label="E-Mail" name="email" type="email" autocomplete="email" value="lena@beispiel" error="Bitte prüfen Sie die E-Mail-Adresse. Es fehlt die Endung, zum Beispiel .de." />
+      <Field label="Auszug: Postleitzahl" name="from" required inputmode="numeric" placeholder="10999" />
+      <Field label="Einzug: Postleitzahl" name="to" required inputmode="numeric" placeholder="13187" />
+      <Field class="g-wide" label="Leistung" name="service" type="select" required options={services.map((s) => s.title)} />
+      <Field class="g-wide" label="Was sollen wir noch wissen?" name="msg" type="textarea" placeholder="Zum Beispiel: Klavier, enger Hof, Halteverbot schon beantragt." />
+      <div class="g-wide">
+        <Choice name="privacy" required>Ich habe die Datenschutzerklärung gelesen.</Choice>
+      </div>
+      <div class="g-wide ul-actions">
+        <Button type="submit">Anfrage senden</Button>
+        <Button href="#forms" variant="whatsapp">Lieber per WhatsApp</Button>
+      </div>
+    </form>
+
+    <div class="g-sub" lang="de">
+      <h3 lang="en">The calculator</h3>
+      <p lang="en">
+        Questions on the left, the answer on a black field on the right, under the questions on a phone. A few choices become a row
+        of keys, numbers get their unit. The figures here are an example: the formula is not part of the design system.
+      </p>
+      <div class="g-calc">
+        <form class="g-demo ul-form" onsubmit="return false">
+          <Segmented legend="Zimmer" name="rooms" options={['1', '2', '3', '4', '5+']} value="2" />
+          <Field label="Wohnfläche" name="area" type="number" unit="m²" value={60} required inputmode="numeric" />
+          <Field label="Etage beim Auszug" name="floor" type="number" unit="Etage" value={3} required inputmode="numeric" />
+          <Segmented legend="Aufzug beim Auszug" name="lift" options={['Ja', 'Nein']} value="Nein" />
+          <Field label="Strecke" name="km" type="number" unit="km" value={8} required inputmode="numeric" />
+          <fieldset style="border:0;margin:0;padding:0">
+            <legend class="ul-label" style="padding:0;margin-bottom:var(--ul-space-2)">Zusätzlich</legend>
+            <Choice name="extra" value="montage" checked>Möbel ab- und aufbauen</Choice>
+            <Choice name="extra" value="kartons">Kartons liefern</Choice>
+          </fieldset>
+        </form>
+        <Estimate
+          time="ca. 4 bis 5 Stunden"
+          price="265 bis 330 €"
+          rows={[
+            ['Wohnung', '2 Zimmer, 60 m²'],
+            ['Auszug', '3. Etage ohne Aufzug'],
+            ['Strecke', '8 km'],
+            ['Erste 2 Stunden', prices.first.amount],
+            ['Jede weitere Stunde', prices.then.amount],
+          ]}
+        >
+          <Button href="#forms" block>Mit diesen Angaben anfragen</Button>
+        </Estimate>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="blocks">
+  <div class="ul-wrap" lang="de">
+    <div class="g-head ul-reveal" lang="en">
+      <h2>Page blocks</h2>
+      <p class="ul-lead">
+        The pieces a page is built from. Each is one component with real content. No block is a row of identical cards: lists lead
+        somewhere, prices are signs, steps are a line.
+      </p>
+    </div>
+
+    <div class="g-sub" style="margin-top: 0">
+      <h3 lang="en">Header</h3>
+      <p lang="en">The logo, a few links, one action. On a phone the links move to a second row.</p>
+      <div class="g-demo" style="padding-inline: 0">
+        <Header links={nav.map((l) => ({ label: l.label, href: `#${l.label.toLowerCase()}` }))} action={{ label: 'Anfrage', href: '#blocks' }} current="#preise" />
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Signpost</h3>
+      <p lang="en">A list of destinations: services, guide articles, districts. Each row is one sign and one link.</p>
+      <Signpost items={services.map((s) => ({ ...s, href: '#blocks' }))} />
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Price</h3>
+      <p lang="en">The price is said once, as a sign: the first two hours, the line, every hour after.</p>
+      <Price first={prices.first} then={prices.then}>
+        <div class="ul-actions">
+          <Button href="#forms" variant="dark">Preis berechnen</Button>
+          <span class="ul-sticker" style="align-self: center">Abrechnung nach Zeit</span>
+        </div>
+      </Price>
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Steps</h3>
+      <p lang="en">The move as a line with stops. An ordered list: the order is the position on the line, so it needs no numbers.</p>
+      <div class="g-demo"><Steps items={steps} /></div>
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Questions</h3>
+      <p lang="en">Open and close without script. An open question turns yellow.</p>
+      <Faq items={faq} open={0} />
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Places</h3>
+      <p lang="en">The twelve districts and the towns around Berlin, as plain links in columns.</p>
+      <div class="g-demo">
+        <ul class="ul-places">
+          {
+            [...districts, ...umland].map((p) => (
+              <li>
+                <a href="#blocks">
+                  {p}
+                  <span class="ul-arrow" aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="ul-grid g-sub">
+      <div class="g-c6">
+        <h3 lang="en">Note</h3>
+        <p lang="en" style="margin: var(--ul-space-2) 0 var(--ul-space-5)">A tip on cardboard, inside an article or next to a form.</p>
+        <Note title="Tipp">
+          <p>Beantragen Sie die Halteverbotszone, sobald der Termin steht. Die Ämter brauchen Vorlauf.</p>
+        </Note>
+      </div>
+      <div class="g-c6">
+        <h3 lang="en">WhatsApp button</h3>
+        <p lang="en" style="margin: var(--ul-space-2) 0 var(--ul-space-5)">
+          Stays in the corner of the screen on every page. It needs no shadow: its green lifts it off any ground.
+        </p>
+        <div class="g-demo g-fab-stage">
+          <Button href={brand.whatsappUrl} variant="whatsapp" class="ul-fab">WhatsApp</Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-sub">
+      <h3 lang="en">Footer</h3>
+      <p lang="en">Contact and links on black, then the name once more at full width: Umzugs, the line, Linie.</p>
+      <Footer columns={footerCols}>
+        <div>
+          <h3>Kontakt</h3>
+          <ul>
+            <li><a href={brand.whatsappUrl}>WhatsApp</a></li>
+            <li><a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+          </ul>
+        </div>
+      </Footer>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section" id="article">
+  <div class="ul-wrap">
+    <div class="ul-grid">
+      <div class="g-c5 ul-stack ul-reveal">
+        <h2>Articles</h2>
+        <p class="ul-lead">
+          Guide articles are written in Markdown. Headings, lists, tables and quotes need no classes.
+        </p>
+        <p>The wrapper is <code>ul-prose</code>.</p>
+        <p class="g-meta">The text on the right is a layout sample. Check every fact before an article is published.</p>
+      </div>
+      <article class="g-c7 ul-prose" lang="de">
+        <h2>Halteverbot beantragen</h2>
+        <p>
+          Wer in Berlin umzieht, braucht Platz vor der Tür. Eine Halteverbotszone hält ihn frei, damit der Transporter direkt am
+          Haus stehen kann und <a href="#article">der Umzug kürzer dauert</a>.
+        </p>
+        <h3>So gehen Sie vor</h3>
+        <ul>
+          <li>Termin festlegen und Länge der Zone ausmessen.</li>
+          <li>Antrag beim Bezirksamt stellen.</li>
+          <li>Schilder aufstellen lassen und die Zone fotografieren.</li>
+        </ul>
+        <table>
+          <thead>
+            <tr><th>Aufgabe</th><th>Wer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Antrag stellen</td><td>Sie oder wir</td></tr>
+            <tr><td>Schilder aufstellen</td><td>Schilderdienst</td></tr>
+            <tr><td>Zone am Umzugstag prüfen</td><td>Wir</td></tr>
+          </tbody>
+        </table>
+        <blockquote>Je näher der Wagen an der Haustür steht, desto weniger Stunden stehen auf der Rechnung.</blockquote>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ul-section ul-on-plaster" id="files">
+  <div class="ul-wrap">
+    <div class="g-head ul-reveal">
+      <h2>Files</h2>
+      <p class="ul-lead">
+        The design system is its own folder and can become its own repository. The website keeps a copy, made with one command.
+      </p>
+      <pre class="g-code" style="margin: 0; justify-self: start"><code>bun run sync</code></pre>
+    </div>
+    <div class="ul-grid">
+      <ul class="g-c6 g-tree">
+        {
+          tree.map(([path, what]) => (
+            <li>
+              <code>{path}</code>
+              <span>{what}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="g-c6">
+        <h3>In a page</h3>
+        <pre class="g-code" style="margin-top: var(--ul-space-4)"><code>{usage}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

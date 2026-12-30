@@ -1,0 +1,30 @@
+---
+// The close of every page: contact, links, and the name at full width.
+import Route from './Route.astro';
+
+interface Props {
+  columns: { title: string; links: { label: string; href: string }[] }[];
+}
+const { columns } = Astro.props;
+---
+
+<footer class="ul-footer">
+  <div class="ul-wrap ul-footer-cols">
+    {
+      columns.map((col) => (
+        <div>
+          <h3>{col.title}</h3>
+          <ul>
+            {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      ))
+    }
+    <slot />
+  </div>
+  <div class="ul-footer-sign">
+    <div class="ul-wrap">
+      <Route from="Umzugs" to="Linie" size="display" />
+    </div>
+  </div>
+</footer>

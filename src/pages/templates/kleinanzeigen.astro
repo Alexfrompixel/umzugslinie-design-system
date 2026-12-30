@@ -1,0 +1,17 @@
+---
+// Export: screenshot each board at 1200 x 900 px (Chrome DevTools: right-click the node, "Capture node screenshot").
+import Base from '../../guide/Base.astro';
+import '../../templates/templates.css';
+import Ad from '../../templates/Ad.astro';
+import van from '../../photos/life-van-loaded.jpg';
+import stairs from '../../photos/life-stairwell.jpg';
+import door from '../../photos/life-door.jpg';
+---
+
+<Base title="Kleinanzeigen · Umzugslinie" lang="de">
+  <main class="t-page">
+    <Ad title="Komplettumzug" photo={van} alt="Beladener Transporter vor einem Berliner Altbau" />
+    <Ad title="Umzugshelfer" photo={stairs} alt="Umzugskartons und Sackkarre im Treppenhaus" />
+    <Ad title="Möbeltransport" photo={door} alt="Umzugskartons vor einer Haustür" />
+  </main>
+</Base>

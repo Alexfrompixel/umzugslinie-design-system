@@ -1,0 +1,725 @@
+/* Chrome of the style guide page. Not part of the kit and not copied to the website. Prefix g-. */
+
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* ---------- Top bar ---------- */
+
+.g-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ul-ink);
+  color: var(--ul-white);
+}
+
+.g-bar-in {
+  display: flex;
+  align-items: center;
+  gap: var(--ul-space-5);
+  min-height: 3.5rem;
+}
+
+.g-bar-home {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.g-bar nav {
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.g-bar ul {
+  display: flex;
+  gap: var(--ul-space-5);
+  margin: 0;
+  padding: 0;
+  font-size: var(--ul-text-sm);
+  font-weight: 600;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.g-bar nav a {
+  display: block;
+  padding-block: 0.9rem;
+  text-decoration: none;
+}
+
+.g-bar nav a:hover {
+  color: var(--ul-yellow);
+}
+
+/* ---------- Cover ---------- */
+
+.g-cover {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.g-cover h1 {
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.g-cover-grid {
+  align-items: end;
+}
+
+.g-cover-text {
+  display: grid;
+  grid-column: span 5;
+  gap: var(--ul-space-5);
+}
+
+.g-cover-photo {
+  grid-column: span 7;
+}
+
+/* ---------- Sections ---------- */
+
+.g-head {
+  display: grid;
+  gap: var(--ul-space-4);
+  margin-bottom: var(--ul-space-7);
+}
+
+.g-sub {
+  margin-top: var(--ul-space-8);
+}
+
+.g-sub > h3 {
+  margin-bottom: var(--ul-space-2);
+}
+
+.g-sub > h3 + p {
+  max-width: var(--ul-measure);
+  margin-bottom: var(--ul-space-5);
+}
+
+.g-c3 {
+  grid-column: span 3;
+}
+.g-c4 {
+  grid-column: span 4;
+}
+.g-c5 {
+  grid-column: span 5;
+}
+.g-c6 {
+  grid-column: span 6;
+}
+.g-c7 {
+  grid-column: span 7;
+}
+.g-c8 {
+  grid-column: span 8;
+}
+.g-c12 {
+  grid-column: 1 / -1;
+}
+
+.g-end {
+  align-self: end;
+}
+
+.g-center {
+  align-self: center;
+}
+
+/* A panel that holds a live example. One tone step away from its section. */
+.g-demo {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--ul-surface);
+}
+
+.g-demo--white {
+  background: var(--ul-white);
+}
+
+/* A demo on a colour field shows the field itself. */
+.g-demo[class*='ul-on-'] {
+  background: var(--ul-bg);
+}
+
+.g-demo + .g-demo {
+  margin-top: var(--ul-space-1);
+}
+
+.g-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ul-space-5);
+}
+
+.g-meta {
+  color: var(--ul-muted);
+  font-size: var(--ul-text-sm);
+  line-height: 1.45;
+}
+
+.g-list {
+  display: grid;
+  gap: var(--ul-space-3);
+  max-width: var(--ul-measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-list li {
+  position: relative;
+  padding-left: 2.1rem;
+}
+
+.g-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.4em;
+  left: 0;
+  width: 1.2rem;
+  height: 0.9rem;
+  background: currentColor;
+  clip-path: polygon(0 28%, 60% 28%, 60% 0, 100% 50%, 60% 100%, 60% 72%, 0 72%);
+}
+
+.g-code {
+  margin: var(--ul-space-5) 0 0;
+  padding: var(--ul-space-5);
+  overflow-x: auto;
+  background: var(--ul-ink);
+  color: var(--ul-white);
+  font-size: var(--ul-text-sm);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.g-code code,
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* ---------- Idea ---------- */
+
+.g-statement {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.g-objects figcaption {
+  margin-top: var(--ul-space-4);
+  color: inherit;
+  font-size: var(--ul-text-base);
+}
+
+.g-objects figcaption h3 {
+  margin-bottom: var(--ul-space-1);
+}
+
+/* ---------- Logo ---------- */
+
+.g-logo-stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(16rem, 34vw, 30rem);
+  padding: var(--ul-space-6);
+}
+
+.g-logo-stage img {
+  width: min(100%, 26rem);
+  height: auto;
+}
+
+.g-logo-stage--symbol img {
+  width: min(60%, 12rem);
+}
+
+.g-variant {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 12%;
+}
+
+.g-variant img {
+  width: 100%;
+  height: auto;
+}
+
+/* Clear space: the darker band is the room that stays empty. */
+.g-clear {
+  display: inline-block;
+  padding: 2.6rem; /* one eighth of the 20.8rem logo */
+  background: var(--ul-kraft);
+  line-height: 0;
+}
+
+.g-clear img {
+  width: min(20.8rem, 60vw);
+  height: auto;
+}
+
+.g-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ul-space-6);
+}
+
+.g-sizes figure {
+  display: grid;
+  gap: var(--ul-space-2);
+  justify-items: start;
+}
+
+.g-dont {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ul-surface);
+}
+
+.g-dont img {
+  width: 46%;
+  height: auto;
+}
+
+.g-dont + figcaption {
+  margin-top: var(--ul-space-2);
+  padding-right: var(--ul-space-4);
+}
+
+.g-dont--photo {
+  position: relative;
+}
+
+.g-dont--photo .g-dont-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.g-dont--photo img:last-child {
+  position: relative;
+}
+
+/* ---------- Colour ---------- */
+
+.g-ratio {
+  display: flex;
+  height: clamp(9rem, 20vw, 15rem);
+}
+
+.g-ratio > div {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--ul-space-4);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.g-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--ul-space-1);
+  margin-top: var(--ul-space-1);
+}
+
+.g-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 11rem;
+  padding: var(--ul-space-4);
+}
+
+.g-swatch b {
+  display: block;
+  font-size: var(--ul-text-lg);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.g-swatch span {
+  font-size: var(--ul-text-sm);
+  line-height: 1.45;
+}
+
+.g-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: var(--ul-space-1);
+}
+
+.g-pair {
+  display: grid;
+  gap: var(--ul-space-2);
+  padding: var(--ul-space-4);
+}
+
+.g-pair b {
+  font-size: var(--ul-text-lg);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.g-pair span {
+  font-size: var(--ul-text-sm);
+  line-height: 1.35;
+}
+
+/* ---------- Type ---------- */
+
+.g-glyphs {
+  overflow: hidden;
+  font-size: clamp(3.5rem, 15vw, 15rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.g-weights {
+  display: grid;
+  gap: var(--ul-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-weights li {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--ul-space-5);
+}
+
+.g-weights b {
+  font-size: var(--ul-text-lg);
+  line-height: 1.15;
+}
+
+.g-scale {
+  display: grid;
+  gap: var(--ul-space-6);
+}
+
+.g-scale .g-meta {
+  margin-top: var(--ul-space-2);
+}
+
+/* ---------- The line ---------- */
+
+.g-anatomy {
+  display: flex;
+  align-items: center;
+  font-size: clamp(5rem, 14vw, 11rem);
+}
+
+.g-anatomy .ul-line {
+  --ul-head: 1em;
+}
+
+.g-play {
+  display: grid;
+  gap: var(--ul-space-6);
+}
+
+.g-play-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ul-space-5);
+  max-width: 44rem;
+}
+
+/* ---------- Photographs ---------- */
+
+.g-photos {
+  gap: var(--ul-space-1);
+}
+
+/* ---------- Print pieces ---------- */
+
+.g-boards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ul-space-5);
+}
+
+.g-board {
+  flex: none;
+  line-height: 0;
+}
+
+.g-board--flyer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6mm;
+  zoom: 0.86;
+}
+
+.g-board--ad {
+  zoom: 0.33;
+}
+
+.g-board--og {
+  zoom: 0.5;
+}
+
+.g-avatar {
+  display: grid;
+  gap: var(--ul-space-2);
+  justify-items: start;
+}
+
+.g-avatar img {
+  width: 7.5rem;
+  height: 7.5rem;
+}
+
+.g-avatar--round img {
+  border-radius: 50%;
+}
+
+/* ---------- Web ---------- */
+
+.g-frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ul-space-2);
+  height: 9rem;
+  padding-inline: var(--ul-margin);
+  background: var(--ul-plaster);
+}
+
+.g-frame > div {
+  background: var(--ul-yellow);
+}
+
+.g-spaces {
+  display: grid;
+  gap: var(--ul-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-spaces li {
+  display: grid;
+  grid-template-columns: 9.5rem 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ul-space-4);
+  font-size: var(--ul-text-sm);
+}
+
+.g-spaces i {
+  display: block;
+  height: 1rem;
+  background: var(--ul-ink);
+}
+
+.g-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ul-space-1);
+}
+
+.g-fields > div {
+  display: grid;
+  align-content: space-between;
+  gap: var(--ul-space-6);
+  min-height: 12rem;
+  padding: var(--ul-space-5);
+}
+
+.g-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ul-space-5) var(--ul-space-6);
+}
+
+.g-form .g-wide {
+  grid-column: 1 / -1;
+}
+
+.g-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--ul-space-1);
+  align-items: stretch;
+}
+
+.g-fab-stage {
+  position: relative;
+  min-height: 9rem;
+}
+
+.g-fab-stage .ul-fab {
+  position: absolute;
+  right: var(--ul-space-5);
+  bottom: var(--ul-space-5);
+}
+
+.g-tree {
+  display: grid;
+  gap: var(--ul-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-tree li {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: var(--ul-space-5);
+  padding: var(--ul-space-3) var(--ul-space-4);
+  background: var(--ul-surface);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 63.99rem) {
+  /* The section list becomes a table of contents at the top instead of a bar that scrolls sideways. */
+  .g-bar {
+    position: static;
+  }
+
+  .g-bar-in {
+    flex-wrap: wrap;
+    gap: 0 var(--ul-space-5);
+    padding-block: var(--ul-space-2);
+  }
+
+  .g-bar nav {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .g-bar ul {
+    flex-wrap: wrap;
+    gap: 0 var(--ul-space-5);
+  }
+
+  .g-bar nav a {
+    padding-block: 0.45rem;
+  }
+
+  .g-c3,
+  .g-c4,
+  .g-c5,
+  .g-c6,
+  .g-c7,
+  .g-c8,
+  .g-cover-text,
+  .g-cover-photo {
+    grid-column: 1 / -1;
+  }
+
+  .g-half-sm {
+    grid-column: span 6;
+  }
+
+  .g-calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-board--flyer {
+    zoom: 0.72;
+  }
+
+  .g-board--ad {
+    zoom: 0.27;
+  }
+
+  .g-board--og {
+    zoom: 0.28;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .g-board--flyer {
+    flex-direction: column;
+  }
+
+  .g-form,
+  .g-play-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-weights li,
+  .g-tree li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ul-space-1);
+  }
+
+  .g-spaces li {
+    grid-template-columns: 8.5rem 3rem minmax(0, 1fr);
+    gap: var(--ul-space-2);
+  }
+
+  .g-clear {
+    padding: 7.5vw;
+  }
+}
+
+/* The three objects of the brand, shown live. */
+.g-object {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--ul-space-4);
+  padding: var(--ul-space-5);
+}
+
+.g-object .ul-line {
+  --ul-head: clamp(3rem, 7vw, 5rem);
+}
+
+.g-object + h3 {
+  margin-bottom: var(--ul-space-1);
+}
+
+.g-foot {
+  padding-block: var(--ul-space-7);
+  background: var(--ul-bg);
+  color: var(--ul-fg);
+}
+
+.g-foot .ul-wrap {
+  display: grid;
+  gap: var(--ul-space-2);
+}
+
+.g-foot .g-meta {
+  max-width: var(--ul-measure);
+}
+
+/* A plaster tray under swatches, so a white swatch has an edge without a drawn line. */
+.g-tray {
+  padding: var(--ul-space-1);
+  background: var(--ul-plaster);
+}
+
+.g-swatches.g-tray {
+  margin-top: 0;
+}
+
+.g-tray + .g-tray {
+  padding-top: 0;
+}

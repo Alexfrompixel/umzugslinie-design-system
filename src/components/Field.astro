@@ -1,0 +1,47 @@
+---
+// One labelled form field: input, select or textarea. Hint and error are tied to the control for screen readers.
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'date' | 'select' | 'textarea';
+  options?: string[];
+  unit?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  placeholder?: string;
+  value?: string | number;
+  autocomplete?: string;
+  inputmode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'email';
+  min?: number;
+  max?: number;
+  rows?: number;
+  class?: string;
+}
+const { label, name, type = 'text', options = [], unit, hint, error, required = false, rows = 4, class: cls, ...rest } = Astro.props;
+const id = `f-${name}`;
+const describedby = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const shared = { id, name, required, 'aria-describedby': describedby, 'aria-invalid': error ? 'true' : undefined };
+---
+
+<div class:list={['ul-field', error && 'ul-field--error', cls]}>
+  <label class="ul-label" for={id}>{label}{!required && <span class="ul-hint"> (optional)</span>}</label>
+  {
+    type === 'select' ? (
+      <select class="ul-select" {...shared}>
+        {options.map((o) => <option selected={o === rest.value}>{o}</option>)}
+      </select>
+    ) : type === 'textarea' ? (
+      <textarea class="ul-textarea" rows={rows} placeholder={rest.placeholder} {...shared}>{rest.value}</textarea>
+    ) : unit ? (
+      <div class="ul-affix">
+        <input class="ul-input" type={type} {...rest} {...shared} />
+        <span class="ul-affix-unit">{unit}</span>
+      </div>
+    ) : (
+      <input class="ul-input" type={type} {...rest} {...shared} />
+    )
+  }
+  {hint && <p class="ul-hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="ul-error" id={`${id}-error`}>{error}</p>}
+</div>

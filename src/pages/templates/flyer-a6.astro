@@ -1,0 +1,18 @@
+---
+// Export: print this page to PDF. The page size includes 3 mm bleed on every side.
+import Base from '../../guide/Base.astro';
+import '../../templates/templates.css';
+import FlyerA6 from '../../templates/FlyerA6.astro';
+---
+
+<Base title="Flyer A6 · Umzugslinie" lang="de">
+  <style is:global>
+    @page {
+      size: 111mm 154mm;
+      margin: 0;
+    }
+  </style>
+  <main class="t-page">
+    <FlyerA6 />
+  </main>
+</Base>

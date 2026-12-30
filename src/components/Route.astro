@@ -1,0 +1,18 @@
+---
+// From A to B: a name, the line, a name. The line takes the room that is left.
+interface Props {
+  from: string;
+  to: string;
+  size?: 'title' | 'display';
+  stacked?: boolean;
+  as?: 'p' | 'div' | 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+const { from, to, size = 'title', stacked = false, as: Tag = 'p', class: cls } = Astro.props;
+---
+
+<Tag class:list={['ul-route', size === 'display' && 'ul-route--display', stacked && 'ul-route--stacked', cls]}>
+  <span>{from}</span>
+  <span class="ul-line" role="img" aria-label="nach"></span>
+  <span>{to}</span>
+</Tag>

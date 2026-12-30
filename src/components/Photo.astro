@@ -1,0 +1,31 @@
+---
+// One photograph, cropped to a fixed ratio, with square corners. Astro makes the sizes.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  ratio?: '16/9' | '3/2' | '4/5' | '1/1';
+  caption?: string;
+  width?: number;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, ratio = '16/9', caption, width = 1280, sizes = '(min-width: 64rem) 50vw, 100vw', eager = false, class: cls } = Astro.props;
+---
+
+<figure class:list={['ul-photo', cls]} style={`--ul-ratio:${ratio}`}>
+  <Image
+    src={src}
+    alt={alt}
+    width={width}
+    widths={[480, 800, width]}
+    sizes={sizes}
+    quality={78}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,16 @@
+---
+// A checkbox or one radio button with its label.
+interface Props {
+  type?: 'checkbox' | 'radio';
+  name: string;
+  value?: string;
+  checked?: boolean;
+  required?: boolean;
+}
+const { type = 'checkbox', name, value, checked = false, required = false } = Astro.props;
+---
+
+<label class="ul-choice">
+  <input type={type} name={name} value={value} checked={checked} required={required} />
+  <span><slot /></span>
+</label>
