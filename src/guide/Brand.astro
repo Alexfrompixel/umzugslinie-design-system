@@ -7,6 +7,7 @@ import Field from '../components/Field.astro';
 import FlyerA6 from '../templates/FlyerA6.astro';
 import Ad from '../templates/Ad.astro';
 import Og from '../templates/Og.astro';
+import { prices } from '../data/prices';
 
 import van from '../photos/brand-van.jpg';
 import boxes from '../photos/brand-boxes.jpg';
@@ -102,7 +103,7 @@ cardboard; the yellow sticker is the only saturated colour.
         <p class="g-statement">One line carries a home from the old address to the new one.</p>
         <p>
           The name says it: Umzug plus Linie. The logo is a sign: a yellow plate, black capitals, an arrow. It reads the way a street sign does, at a glance and from
-          across the road. Everything else in the system is built from the same three things.
+          across the road. Everything else in the system is built from three things: the sign, the line and the box.
         </p>
         <p><strong>Clear, reliable, local, direct.</strong> Not cute, not corporate.</p>
       </div>
@@ -118,7 +119,7 @@ cardboard; the yellow sticker is the only saturated colour.
       <div class="g-c4 ul-reveal">
         <div class="g-object ul-on-plaster"><span class="ul-line" aria-hidden="true"></span></div>
         <h3 lang="en">The line</h3>
-        <p lang="en">The arrow from the logo. It joins two places, two prices or two steps, and always points on.</p>
+        <p lang="en">The arrow from the logo. It joins two places, two prices or two steps, and always points onward.</p>
       </div>
       <div class="g-c4 ul-reveal">
         <div class="g-object ul-on-kraft">
@@ -128,7 +129,7 @@ cardboard; the yellow sticker is the only saturated colour.
           </div>
         </div>
         <h3 lang="en">The box</h3>
-        <p lang="en">Kraft cardboard with a short label. It holds notes, tips and things said in passing.</p>
+        <p lang="en">Kraft cardboard with a short label. It holds notes and tips.</p>
       </div>
     </div>
   </div>
@@ -341,12 +342,12 @@ cardboard; the yellow sticker is the only saturated colour.
     <div class="g-head ul-reveal">
       <h2>Type</h2>
       <p class="ul-lead">
-        One family: Work Sans, the typeface the logo is drawn from. Black capitals for signs, regular weights for reading. Open
-        licence, served from our own domain.
+        One family: Work Sans, the typeface the logo is drawn from. Black capitals are for signs, the regular weights for reading. Work Sans has
+        an open licence and is served from our own domain.
       </p>
     </div>
 
-    <p class="g-glyphs ul-reveal" lang="de" aria-label="Work Sans Black specimen">Ää ß 135 €</p>
+    <p class="g-glyphs ul-reveal" lang="de" aria-label="Work Sans Black specimen">Ää ß {prices.first.amount}</p>
 
     <div class="ul-grid g-sub">
       <div class="g-c6">
@@ -365,7 +366,7 @@ cardboard; the yellow sticker is the only saturated colour.
       <div class="g-c6">
         <h3>Rules</h3>
         <ul class="g-list" style="margin-top: var(--ul-space-5)">
-          <li>Capitals only for titles, buttons and stickers. A title stays under about 32 characters.</li>
+          <li>Capitals only for titles, signs, buttons and stickers. A title stays under about 32 characters.</li>
           <li>No italics and no second typeface. Emphasis is weight.</li>
           <li>Left aligned. Running text is at most 68 characters wide.</li>
           <li>German compounds are long: pages set <code>lang="de"</code> and titles hyphenate by themselves.</li>
@@ -376,7 +377,7 @@ cardboard; the yellow sticker is the only saturated colour.
 
     <div class="g-sub" lang="de">
       <h3 lang="en">Five sizes</h3>
-      <p lang="en">Two do the visible work: one very large, one for reading. Sizes grow with the screen between the two values given.</p>
+      <p lang="en">Two do the visible work: one large, one for reading. Sizes grow with the screen between the two values given.</p>
       <div class="g-scale g-demo">
         <div>
           <p class="ul-display">Umzug in Berlin</p>
@@ -391,7 +392,7 @@ cardboard; the yellow sticker is the only saturated colour.
           <p class="g-meta" lang="en">Small heading and lead · <code>--ul-text-lg</code> · 20 to 24 px · ExtraBold 800 or Medium 500</p>
         </div>
         <div>
-          <p>Wir tragen, fahren und stellen auf. Abgerechnet wird nach Zeit.</p>
+          <p>Wir tragen, fahren und stellen auf. Sie zahlen nach Zeit.</p>
           <p class="g-meta" lang="en">Text · <code>--ul-text-base</code> · 18 px · Regular 400 · line height 1.5</p>
         </div>
         <div>
@@ -429,7 +430,7 @@ cardboard; the yellow sticker is the only saturated colour.
 
     <div class="g-sub" data-play>
       <h3>From A to B</h3>
-      <p>Two names and the line between them: the logo's own grammar, used for routes, districts and before and after. Try it.</p>
+      <p>Two names and the line between them: the logo's own grammar, used for routes, for districts and for before and after. Try it.</p>
       <div class="g-demo g-play" lang="de">
         <div class="g-play-controls">
           <Field label="Von" name="play-from" type="select" options={places} value="Kreuzberg" required />
@@ -480,7 +481,7 @@ cardboard; the yellow sticker is the only saturated colour.
       <Photo class="g-c4 ul-reveal" src={halteverbot} alt="A Berlin street with a parking bay kept free by two temporary no-stopping signs" ratio="3/2" />
     </div>
     <p class="g-meta" style="margin-top: var(--ul-space-4); max-width: var(--ul-measure)">
-      First set, December 2026: generated in Higgsfield with the logo files as reference. Replace them picture by picture with
+      The first set, December 2026, was generated in Higgsfield with the logo files as reference. Replace the set picture by picture with
       photographs from real jobs.
     </p>
 
@@ -500,7 +501,7 @@ cardboard; the yellow sticker is the only saturated colour.
     </div>
     <div class="ul-grid g-photos">
       <Photo class="g-c8 ul-reveal" src={van} alt="White box van with the Umzugslinie sign on the side" width={1600} caption="Van: the sign on the box body, as large as the panel allows. Nothing else on the vehicle." />
-      <Photo class="g-c4 ul-reveal" src={mover} alt="A mover carries a box up an Altbau staircase; the sign is on the back of his black hoodie" ratio="4/5" caption="Workwear: the sign on the back of a black hoodie." />
+      <Photo class="g-c4 ul-reveal" src={mover} alt="A mover carries a box up an Altbau staircase; the sign is on the back of his black hoodie" ratio="4/5" caption="Workwear mock-up: the sign on the back of a black hoodie." />
       <Photo class="g-c4 ul-reveal" src={boxes} alt="Two cardboard boxes with the logo and the symbol" ratio="3/2" caption="Boxes: the logo on the long side, the symbol on the short side." />
       <Photo class="g-c4 ul-reveal" src={boxStickers} alt="Boxes with stickers placed at an angle" ratio="3/2" caption="A sticker on a real box may sit at an angle. A logo in a layout never does." />
       <Photo class="g-c4 ul-reveal" src={card} alt="Business cards: yellow front with the logo, white back with contact details" ratio="3/2" caption="Business card: yellow front, white back. The name and number shown are placeholders." />

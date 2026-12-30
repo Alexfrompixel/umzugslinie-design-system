@@ -13,6 +13,11 @@ import Estimate from '../components/Estimate.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { brand, districts, faq, nav, prices, services, steps, umland } from '../data/brand';
+import { estimateMove } from '../data/estimate';
+import { euro, rates } from '../data/prices';
+
+// The calculator example below: 2 rooms, third floor without a lift.
+const example = estimateMove({ rooms: 2, floorsWithoutLift: 3 });
 
 const spaces = [
   ['--ul-space-1', '4', 0.25],
@@ -71,7 +76,7 @@ const footerCols = [
     <div class="g-head ul-reveal">
       <h2>Website</h2>
       <p class="ul-lead">
-        One CSS file and a set of Astro components. Everything below is the real component, not a picture of it.
+        One CSS import and a set of Astro components. Everything below is the real component, not a picture of it.
       </p>
     </div>
 
@@ -98,7 +103,7 @@ const footerCols = [
         <h3>Space</h3>
         <p style="margin-top: var(--ul-space-2)">
           Nine steps on a 4 px base. Inside a block use the small steps, between blocks the large ones. Corners are square, and
-          nothing casts anything: surfaces are flat.
+          nothing casts a shadow: surfaces are flat.
         </p>
       </div>
       <ul class="g-c7 g-spaces">
@@ -115,10 +120,10 @@ const footerCols = [
     </div>
 
     <div class="g-sub" lang="de">
-      <h3 lang="en">Fields</h3>
+      <h3 lang="en">Colour fields</h3>
       <p lang="en">
-        A section can change its whole ground with one class. Text, buttons and panels inside follow by themselves. Nothing fades
-        into anything.
+        A section can change its whole ground with one class. Text, buttons and panels inside follow by themselves. Grounds are flat: no
+        gradients.
       </p>
       <div class="g-fields g-tray">
         <div style="background: var(--ul-white)">
@@ -160,19 +165,19 @@ const footerCols = [
       <div class="g-demo g-row ul-reveal">
         <Button href="#buttons">Preis berechnen</Button>
         <Button href="#buttons" variant="dark">Anfrage senden</Button>
-        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <Button href="#buttons" variant="outline">Leistungen ansehen</Button>
         <Button href="#buttons" variant="whatsapp">WhatsApp schreiben</Button>
-        <Button href="#buttons" size="sm">Rückruf</Button>
+        <Button href="#buttons" size="sm">Preise ansehen</Button>
         <Button disabled>Wird gesendet</Button>
       </div>
       <div class="g-demo g-row ul-on-yellow">
         <Button href="#buttons" variant="dark">Anfrage senden</Button>
-        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <Button href="#buttons" variant="outline">Leistungen ansehen</Button>
         <a class="ul-link" href="#buttons">So rechnen wir ab <span class="ul-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="g-demo g-row ul-on-ink">
         <Button href="#buttons">Preis berechnen</Button>
-        <Button href="#buttons" variant="outline">Alle Leistungen</Button>
+        <Button href="#buttons" variant="outline">Leistungen ansehen</Button>
         <a class="ul-link" href="#buttons">So rechnen wir ab <span class="ul-arrow" aria-hidden="true"></span></a>
       </div>
     </div>
@@ -218,15 +223,16 @@ const footerCols = [
       </div>
       <div class="g-wide ul-actions">
         <Button type="submit">Anfrage senden</Button>
-        <Button href="#forms" variant="whatsapp">Lieber per WhatsApp</Button>
+        <Button href="#forms" variant="whatsapp">WhatsApp schreiben</Button>
       </div>
     </form>
 
     <div class="g-sub" lang="de">
       <h3 lang="en">The calculator</h3>
       <p lang="en">
-        Questions on the left, the answer on a black field on the right, under the questions on a phone. A few choices become a row
-        of keys, numbers get their unit. The figures here are an example: the formula is not part of the design system.
+        Questions on the left, the answer on a black field on the right or, on a phone, under the questions. A few choices become a row
+        of keys, numbers get their unit. The figures are worked out from the price file and the estimate table in the data folder; so far only the rooms and the
+        floors without a lift are counted.
       </p>
       <div class="g-calc">
         <form class="g-demo ul-form" onsubmit="return false">
@@ -242,17 +248,17 @@ const footerCols = [
           </fieldset>
         </form>
         <Estimate
-          time="ca. 4 bis 5 Stunden"
-          price="265 bis 330 €"
+          time={`ca. ${example.hours.from} bis ${example.hours.to} Stunden`}
+          price={`${example.price.from} bis ${euro(example.price.to)}`}
           rows={[
             ['Wohnung', '2 Zimmer, 60 m²'],
             ['Auszug', '3. Etage ohne Aufzug'],
             ['Strecke', '8 km'],
-            ['Erste 2 Stunden', prices.first.amount],
+            [`Erste ${rates.baseHours} Stunden`, prices.first.amount],
             ['Jede weitere Stunde', prices.then.amount],
           ]}
         >
-          <Button href="#forms" block>Mit diesen Angaben anfragen</Button>
+          <Button href="#forms" block>Umzug anfragen</Button>
         </Estimate>
       </div>
     </div>
@@ -302,7 +308,7 @@ const footerCols = [
 
     <div class="g-sub">
       <h3 lang="en">Questions</h3>
-      <p lang="en">Open and close without script. An open question turns yellow.</p>
+      <p lang="en">Questions open and close without script. An open question turns yellow.</p>
       <Faq items={faq} open={0} />
     </div>
 
@@ -377,7 +383,7 @@ const footerCols = [
           Wer in Berlin umzieht, braucht Platz vor der Tür. Eine Halteverbotszone hält ihn frei, damit der Transporter direkt am
           Haus stehen kann und <a href="#article">der Umzug kürzer dauert</a>.
         </p>
-        <h3>So gehen Sie vor</h3>
+        <h3>In drei Schritten zur Halteverbotszone</h3>
         <ul>
           <li>Termin festlegen und Länge der Zone ausmessen.</li>
           <li>Antrag beim Bezirksamt stellen.</li>
@@ -388,12 +394,11 @@ const footerCols = [
             <tr><th>Aufgabe</th><th>Wer</th></tr>
           </thead>
           <tbody>
-            <tr><td>Antrag stellen</td><td>Sie oder wir</td></tr>
+            <tr><td>Antrag stellen</td><td>Sie</td></tr>
             <tr><td>Schilder aufstellen</td><td>Schilderdienst</td></tr>
-            <tr><td>Zone am Umzugstag prüfen</td><td>Wir</td></tr>
           </tbody>
         </table>
-        <blockquote>Je näher der Wagen an der Haustür steht, desto weniger Stunden stehen auf der Rechnung.</blockquote>
+        <blockquote>Je näher der Transporter an der Haustür steht, desto weniger Stunden stehen auf der Rechnung.</blockquote>
       </article>
     </div>
   </div>
@@ -404,7 +409,7 @@ const footerCols = [
     <div class="g-head ul-reveal">
       <h2>Files</h2>
       <p class="ul-lead">
-        The design system is its own folder and can become its own repository. The website keeps a copy, made with one command.
+        The design system is its own folder and its own repository. The website keeps a copy, made with one command.
       </p>
       <pre class="g-code" style="margin: 0; justify-self: start"><code>bun run sync</code></pre>
     </div>

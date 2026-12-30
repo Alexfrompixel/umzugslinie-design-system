@@ -45,12 +45,12 @@ Function colours: red #C8171D (errors), green #1B7F3B (confirmations), WhatsApp 
 - Black 900 in capitals: titles, signs. ExtraBold 800: small headings, buttons. Bold 700: labels, links. Medium 500: lead. Regular 400: text.
 - Five sizes: page title 40 to 120 px, section title 32 to 56 px, lead and small heading 20 to 24 px, text 18 px, small 15 px.
 - A title is at most two lines: about 32 characters. No italics. Left aligned. Text lines are at most 68 characters.
-- Prices use tabular figures. Write `135 €` with a space.
+- Prices use tabular figures. Write `129 €` with a space.
 
 ## The line
 
 - Shape: the arrow of the logo. Shaft 44% of the head's height, head 53% as long as high. Solid black or solid yellow.
-- It points right or down and always joins two things: "Kreuzberg → Pankow", "135 € → 65 €", step to step.
+- It points right or down and always joins two things: "Kreuzberg → Pankow", "129 € → 55 €", step to step.
 - Tape: the name and the line repeated. At most twice on a page.
 
 ## Photographs
@@ -62,7 +62,7 @@ Function colours: red #C8171D (errors), green #1B7F3B (confirmations), WhatsApp 
 
 ## Words
 
-- German, formal address (Sie). Short sentences. Say the price early: 135 € for the first 2 hours, then 65 € per hour.
+- German, formal address (Sie). Short sentences. Say the price early: the first price and the hourly price. The current numbers are in `src/data/prices.ts`; import them, never type a price into a page.
 - Buttons: a verb and its object, at most about 22 characters ("Preis berechnen", "Anfrage senden").
 - Promise nothing that is not decided. What the price includes is still open.
 

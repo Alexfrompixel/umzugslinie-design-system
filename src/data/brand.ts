@@ -1,24 +1,25 @@
-// Facts and sample content used by the style guide and the print templates.
-// Prices, services and places come from the launch plan (21 Dec 2026).
-// Everything marked SAMPLE must be confirmed before it is printed or published.
+// Facts and texts used by the style guide, the print templates and the website.
+// Services and places come from the launch plan (21 Dec 2026). Prices live in `prices.ts`.
+// The e-mail address, the four steps, the FAQ answers and the reply time were confirmed on 30 Dec 2026.
+// Also confirmed that day: the reply time holds outside working hours, and "Möbel ab- und aufbauen" and
+// "Kartons liefern" are real extras.
+// New content that is not confirmed yet gets a SAMPLE mark and must be confirmed before it is printed or published.
+import { prices } from './prices';
+
+export { prices };
 
 export const brand = {
   name: 'Umzugslinie',
   domain: 'umzugslinie.de',
-  email: 'hallo@umzugslinie.de', // SAMPLE: mailbox not set up yet
+  email: 'hallo@umzugslinie.de', // the mailbox exists once the domain is set up (planned for 2027)
   // The QR code on print points to our own address, which forwards to WhatsApp.
   // The printed code stays valid when the phone number changes.
   whatsappUrl: 'https://umzugslinie.de/wa',
   area: 'Berlin und Brandenburg',
 };
 
-export const prices = {
-  first: { amount: '135 €', unit: 'für die ersten 2 Stunden' },
-  then: { amount: '65 €', unit: 'für jede weitere Stunde' },
-};
-
 export const services = [
-  { title: 'Komplettumzug', text: 'Tragen, fahren, aufstellen. Wir übernehmen den ganzen Tag.', href: '#' },
+  { title: 'Komplettumzug', text: 'Wir tragen, fahren und stellen auf.', href: '#' },
   { title: 'Umzugshelfer', text: 'Sie haben den Wagen, wir bringen die Hände.', href: '#' },
   { title: 'Möbeltransport', text: 'Ein Sofa, ein Schrank, eine Waschmaschine. Von Tür zu Tür.', href: '#' },
 ];
@@ -40,23 +41,21 @@ export const districts = [
 
 export const umland = ['Potsdam', 'Falkensee', 'Bernau', 'Oranienburg', 'Hennigsdorf'];
 
-// SAMPLE: the four steps are a proposal for the site, not an agreed process.
 export const steps = [
   { title: 'Anfrage', text: 'Per WhatsApp oder Formular. Antwort meist innerhalb einer Stunde.' },
-  { title: 'Fotos', text: 'Sie schicken Bilder der Räume. Wir schätzen Zeit und Preis.' },
+  { title: 'Fotos', text: 'Sie schicken Fotos der Räume. Wir schätzen Zeit und Preis.' },
   { title: 'Umzugstag', text: 'Wir kommen pünktlich, tragen, fahren und stellen auf.' },
-  { title: 'Angekommen', text: 'Abrechnung nach Stunden. Sie zahlen, was gebraucht wurde.' },
+  { title: 'Angekommen', text: 'Sie zahlen die Stunden, die wir gebraucht haben.' },
 ];
 
-// SAMPLE answers: wording and conditions to be confirmed.
 export const faq = [
   {
     q: 'Was kostet ein Umzug in Berlin?',
-    a: 'Wir rechnen nach Zeit ab: 135 € für die ersten 2 Stunden, danach 65 € pro Stunde. Mit dem Rechner sehen Sie vorab, womit Sie rechnen können.',
+    a: `Wir rechnen nach Zeit ab: ${prices.first.amount} ${prices.first.unit}, danach ${prices.then.amount} pro Stunde. Der Rechner schätzt vorab Zeit und Preis für Ihren Umzug.`,
   },
   {
     q: 'Brauche ich eine Halteverbotszone?',
-    a: 'In vielen Berliner Straßen ja. Sie beantragen sie beim Bezirksamt, am besten zwei Wochen vor dem Umzug. Unser Ratgeber erklärt die Schritte.',
+    a: 'In vielen Berliner Straßen ja. Sie beantragen die Zone beim Bezirksamt, am besten, sobald der Termin steht. Unser Ratgeber erklärt die Schritte.',
   },
   {
     q: 'Fahren Sie auch ins Umland?',

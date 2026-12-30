@@ -18,7 +18,9 @@ bun run sync     # copies the kit to ../website
 | `src/styles/` | `tokens.css`, `base.css`, `components.css`. `ul.css` imports all three. |
 | `src/components/` | Astro components: Button, Field, Choice, Segmented, Route, Tape, Signpost, Price, Steps, Faq, Note, Estimate, Photo, Logo, Header, Footer. |
 | `src/photos/` | Photographs, ready for `astro:assets`. `brand-*` are mock-ups, `life-*` are lifestyle pictures. |
-| `src/data/brand.ts` | Prices, services, districts and sample texts. |
+| `src/data/prices.ts` | The prices. The only place where a price is changed; everything else reads it. |
+| `src/data/estimate.ts` | Hours per flat size and per floor without a lift, for the calculator. |
+| `src/data/brand.ts` | Services, districts, steps and FAQ texts. |
 | `src/templates/` | Flyer A6, Kleinanzeigen picture, link preview. |
 | `src/guide/`, `src/pages/` | The style guide itself. Not copied to the website. |
 | `public/brand/` | Logo, symbol, avatar and arrow as SVG, plus PNG exports. |
@@ -51,5 +53,4 @@ Generated pictures start from the prompt base in the style guide (section "Photo
 ## Before the first print run and launch
 
 - Set up the redirect `umzugslinie.de/wa` to WhatsApp. The flyer's QR code points there.
-- Confirm everything marked `SAMPLE` in `src/data/brand.ts`.
 - Get a printer's proof for the yellow.
